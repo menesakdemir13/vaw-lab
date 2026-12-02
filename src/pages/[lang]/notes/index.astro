@@ -1,0 +1,42 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import NoteEntry from '../../../components/NoteEntry.astro';
+import { locales, t, type Locale } from '../../../i18n/dictionary';
+
+export function getStaticPaths() {
+  return locales.map((lang) => ({ params: { lang } }));
+}
+
+const locale = Astro.params.lang as Locale;
+const ui = t(locale);
+
+const notes = (await getCollection('notes')).sort((a, b) =>
+  b.data.date.localeCompare(a.data.date)
+);
+---
+
+<BaseLayout locale={locale} title={ui.meta.notesTitle} description={ui.meta.notesDescription}>
+  <div class="container">
+    <header class="page-header">
+      <span class="meta-label">{ui.notes.label}</span>
+      <h1 class="page-title">{ui.notes.title}</h1>
+      <p class="page-intro">{ui.notes.intro}</p>
+    </header>
+
+    <section class="notes-list">
+      {
+        notes.map((note) => (
+          <NoteEntry
+            locale={locale}
+            slug={note.data.slug}
+            date={note.data.date}
+            title={note.data.title[locale]}
+            summary={note.data.summary[locale]}
+            headingLevel="h2"
+          />
+        ))
+      }
+    </section>
+  </div>
+</BaseLayout>

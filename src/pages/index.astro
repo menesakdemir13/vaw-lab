@@ -1,0 +1,37 @@
+---
+const target = '/en';
+const siteBase = Astro.site ?? new URL('https://vaw-lab.vercel.app');
+const canonical = new URL(target, siteBase).toString();
+---
+
+<!doctype html>
+<html lang="en" dir="ltr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Vaw Lab — Redirecting</title>
+    <meta http-equiv="refresh" content={`0;url=${target}`} />
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <script is:inline>
+      window.location.replace('/en');
+    </script>
+    <style>
+      body {
+        margin: 0;
+        min-height: 100vh;
+        display: grid;
+        place-items: center;
+        background: #F4EFE4;
+        color: #1C1A17;
+        font-family: Georgia, serif;
+      }
+      a {
+        color: #9B2B1E;
+      }
+    </style>
+  </head>
+  <body>
+    <p><a href={target}>Continue to Vaw Lab (English)</a></p>
+  </body>
+</html>

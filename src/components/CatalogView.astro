@@ -1,0 +1,99 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ProjectEntry from './ProjectEntry.astro';
+import { t, type Locale, type ProjectCategory } from '../i18n/dictionary';
+
+interface Props {
+  locale: Locale;
+  activeCategory?: ProjectCategory;
+}
+
+const { locale, activeCategory } = Astro.props;
+const ui = t(locale);
+
+const allProjects = (await getCollection('projects')).sort(
+  (a, b) => a.data.order - b.data.order
+);
+
+const filteredProjects = activeCategory
+  ? allProjects.filter((p) => p.data.category === activeCategory)
+  : allProjects;
+
+const categories: ProjectCategory[] = ['database', 'tool', 'education'];
+
+const pageTitle = activeCategory
+  ? `${ui.catalog.categories[activeCategory]} — ${ui.meta.projectsTitle}`
+  : ui.meta.projectsTitle;
+---
+
+<BaseLayout locale={locale} title={pageTitle} description={ui.meta.projectsDescription}>
+  <div class="container">
+    <header class="page-header">
+      <span class="meta-label">{ui.catalog.label}</span>
+      <h1 class="page-title">{ui.catalog.title}</h1>
+      <p class="page-intro">{ui.catalog.intro}</p>
+    </header>
+
+    <nav class="filter-bar" aria-label={ui.a11y.categoryFilter}>
+      <ul class="filter-list">
+        <li>
+          <a
+            href={`/${locale}/projects`}
+            class="filter-link"
+            aria-current={!activeCategory ? 'page' : undefined}
+          >
+            {ui.catalog.filterAll}
+          </a>
+        </li>
+        {
+          categories.map((cat) => (
+            <li>
+              <a
+                href={`/${locale}/projects/category/${cat}`}
+                class="filter-link"
+                aria-current={activeCategory === cat ? 'page' : undefined}
+              >
+                {ui.catalog.categories[cat]}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+      <span class="meta-label">{ui.catalog.entriesCount(filteredProjects.length)}</span>
+    </nav>
+
+    <section class="catalog-list-section" aria-live="polite">
+      {
+        filteredProjects.length > 0 ? (
+          filteredProjects.map((project) => (
+            <ProjectEntry
+              locale={locale}
+              order={project.data.order}
+              slug={project.data.slug}
+              title={project.data.title[locale]}
+              summary={project.data.summary[locale]}
+              category={project.data.category}
+              status={project.data.status}
+              headingLevel="h2"
+            />
+          ))
+        ) : (
+          <p class="empty-notice">{ui.catalog.emptyCategory}</p>
+        )
+      }
+    </section>
+  </div>
+</BaseLayout>
+
+<style>
+  .catalog-list-section :global(.catalog-entry:first-child) {
+    border-block-start: 0;
+  }
+
+  .empty-notice {
+    padding-block: 2.5rem;
+    color: var(--color-muted);
+    border-block-end: 1px solid var(--color-rule);
+  }
+</style>

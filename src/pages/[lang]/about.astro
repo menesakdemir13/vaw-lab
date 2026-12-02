@@ -1,0 +1,45 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { locales, t, type Locale } from '../../i18n/dictionary';
+
+export function getStaticPaths() {
+  return locales.map((lang) => ({ params: { lang } }));
+}
+
+const locale = Astro.params.lang as Locale;
+const ui = t(locale);
+---
+
+<BaseLayout locale={locale} title={ui.meta.aboutTitle} description={ui.meta.aboutDescription}>
+  <div class="container">
+    <header class="page-header">
+      <span class="meta-label">{ui.about.label}</span>
+      <h1 class="page-title">{ui.about.title}</h1>
+    </header>
+
+    <section class="editorial-section" aria-labelledby="purpose-heading">
+      <div class="editorial-grid">
+        <div class="section-aside">
+          <span class="rubric-num">{ui.about.purposeLabel}</span>
+          <h2 id="purpose-heading" class="section-heading">{ui.about.purposeTitle}</h2>
+        </div>
+        <div class="editorial-prose">
+          <p>{ui.about.purposeP1}</p>
+          <p>{ui.about.purposeP2}</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="editorial-section" aria-labelledby="founder-heading">
+      <div class="editorial-grid">
+        <div class="section-aside">
+          <span class="rubric-num">{ui.about.founderLabel}</span>
+          <h2 id="founder-heading" class="section-heading">{ui.about.founderTitle}</h2>
+        </div>
+        <div class="editorial-prose">
+          <p>{ui.about.founderBody}</p>
+        </div>
+      </div>
+    </section>
+  </div>
+</BaseLayout>

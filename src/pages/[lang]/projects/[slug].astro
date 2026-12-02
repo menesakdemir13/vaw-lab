@@ -1,0 +1,182 @@
+---
+import { getCollection, getEntry, render } from 'astro:content';
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import DirectionalArrow from '../../../components/DirectionalArrow.astro';
+import {
+  formatCatalogNumber,
+  formatYearMonth,
+  locales,
+  t,
+  type Locale,
+} from '../../../i18n/dictionary';
+
+export async function getStaticPaths() {
+  const projects = await getCollection('projects');
+  return locales.flatMap((lang) =>
+    projects.map((project) => ({
+      params: { lang, slug: project.data.slug },
+      props: { project },
+    }))
+  );
+}
+
+const locale = Astro.params.lang as Locale;
+const { project } = Astro.props;
+const ui = t(locale);
+
+const translationEntry =
+  locale !== 'en'
+    ? await getEntry('projectTranslations', `${project.data.slug}.${locale}`)
+    : undefined;
+
+const rendered = await render(translationEntry ?? project);
+const { Content } = rendered;
+const isFallbackEnglish = locale !== 'en' && !translationEntry;
+
+const pageTitle = `${project.data.title[locale]} — ${ui.siteName}`;
+const pageDescription = project.data.summary[locale];
+---
+
+<BaseLayout locale={locale} title={pageTitle} description={pageDescription}>
+  <div class="container">
+    <article class="detail-article">
+      <div class="detail-back">
+        <a href={`/${locale}/projects`} class="editorial-link">
+          <DirectionalArrow variant="back" />
+          <span>{ui.catalog.backToCatalog}</span>
+        </a>
+      </div>
+
+      <header class="detail-header">
+        <span class="rubric-num">{formatCatalogNumber(project.data.order, locale)}</span>
+        <h1 class="detail-title">{project.data.title[locale]}</h1>
+        <p class="detail-summary">{project.data.summary[locale]}</p>
+
+        {
+          project.data.url && (
+            <div class="detail-cta">
+              <a
+                href={project.data.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="external-project-link"
+              >
+                <span>{ui.catalog.visitProject}</span>
+                <DirectionalArrow variant="external" />
+              </a>
+            </div>
+          )
+        }
+      </header>
+
+      <dl class="spec-ledger">
+        <div class="spec-item">
+          <dt class="meta-label">{ui.catalog.fields.number}</dt>
+          <dd class="spec-value rubric-num">{formatCatalogNumber(project.data.order, locale)}</dd>
+        </div>
+
+        <div class="spec-item">
+          <dt class="meta-label">{ui.catalog.fields.status}</dt>
+          <dd class="spec-value">
+            <span class:list={['status-tag', `status-tag--${project.data.status}`]}>
+              {ui.catalog.statuses[project.data.status]}
+            </span>
+          </dd>
+        </div>
+
+        <div class="spec-item">
+          <dt class="meta-label">{ui.catalog.fields.category}</dt>
+          <dd class="spec-value">
+            <a href={`/${locale}/projects/category/${project.data.category}`}>
+              {ui.catalog.categories[project.data.category]}
+            </a>
+          </dd>
+        </div>
+
+        <div class="spec-item">
+          <dt class="meta-label">{ui.catalog.fields.startDate}</dt>
+          <dd class="spec-value">{formatYearMonth(project.data.startDate, locale)}</dd>
+        </div>
+      </dl>
+
+      <div
+        class="editorial-prose detail-prose"
+        lang={isFallbackEnglish ? 'en' : undefined}
+        dir={isFallbackEnglish ? 'ltr' : undefined}
+      >
+        <Content />
+      </div>
+    </article>
+  </div>
+</BaseLayout>
+
+<style>
+  .detail-article {
+    padding-block: clamp(2rem, 4.5vw, 3.5rem) 1rem;
+  }
+
+  .detail-back {
+    margin-block-end: 2rem;
+  }
+
+  .detail-header {
+    max-inline-size: 48rem;
+  }
+
+  .detail-title {
+    font-size: clamp(2.2rem, 1.75rem + 2.1vw, 3.6rem);
+    line-height: 1.12;
+    margin-block: 0.5rem 1rem;
+  }
+
+  :global(html[lang='ar']) .detail-title {
+    line-height: 1.42;
+  }
+
+  .detail-summary {
+    font-family: var(--font-heading);
+    font-size: clamp(1.22rem, 1.1rem + 0.5vw, 1.52rem);
+    line-height: 1.5;
+    color: var(--color-muted);
+    margin: 0;
+  }
+
+  :global(html[lang='ar']) .detail-summary {
+    line-height: 1.78;
+  }
+
+  .detail-cta {
+    margin-block-start: 1.65rem;
+  }
+
+  .external-project-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.55rem;
+    padding-block: 0.65rem;
+    padding-inline: 1.15rem;
+    border: 1px solid var(--color-rubric);
+    color: var(--color-rubric);
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+    text-decoration: none;
+  }
+
+  :global(html[lang='ar']) .external-project-link {
+    font-family: var(--font-body-ar);
+    font-size: 0.92rem;
+    letter-spacing: 0;
+    text-transform: none;
+  }
+
+  .external-project-link:hover {
+    background-color: var(--color-rubric);
+    color: var(--color-paper);
+  }
+
+  .spec-ledger dd {
+    margin: 0;
+  }
+</style>

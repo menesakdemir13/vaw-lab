@@ -1,0 +1,82 @@
+---
+import { formatFullDate, t, type Locale } from '../i18n/dictionary';
+
+interface Props {
+  locale: Locale;
+  slug: string;
+  date: string;
+  title: string;
+  summary: string;
+  headingLevel?: 'h2' | 'h3';
+}
+
+const { locale, slug, date, title, summary, headingLevel = 'h3' } = Astro.props;
+const ui = t(locale);
+const HeadingTag = headingLevel;
+const href = `/${locale}/notes/${slug}`;
+---
+
+<article class="note-entry">
+  <time class="meta-label note-date" datetime={date}>
+    {formatFullDate(date, locale)}
+  </time>
+  <div class="note-body">
+    <HeadingTag class="note-title">
+      <a href={href} class="note-link">{title}</a>
+    </HeadingTag>
+    <p class="note-summary">{summary}</p>
+  </div>
+</article>
+
+<style>
+  .note-entry {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 0.45rem;
+    padding-block: 1.4rem;
+    border-block-end: 1px solid var(--color-rule);
+  }
+
+  .note-entry:first-child {
+    border-block-start: 1px solid var(--color-rule);
+  }
+
+  @media (min-width: 44rem) {
+    .note-entry {
+      grid-template-columns: 11rem minmax(0, 1fr);
+      column-gap: 1.75rem;
+      align-items: baseline;
+    }
+  }
+
+  .note-date {
+    color: var(--color-rubric);
+  }
+
+  .note-title {
+    font-size: clamp(1.3rem, 1.18rem + 0.5vw, 1.6rem);
+    line-height: 1.28;
+    margin-block-end: 0.4rem;
+  }
+
+  :global(html[lang='ar']) .note-title {
+    line-height: 1.55;
+  }
+
+  .note-link {
+    text-decoration: none;
+    border-block-end: 1px solid transparent;
+  }
+
+  .note-link:hover {
+    color: var(--color-rubric);
+    border-block-end-color: var(--color-rubric);
+  }
+
+  .note-summary {
+    margin: 0;
+    color: var(--color-muted);
+    font-size: 0.97rem;
+    max-inline-size: 56ch;
+  }
+</style>

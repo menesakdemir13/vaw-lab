@@ -1,0 +1,126 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import ProjectEntry from '../../components/ProjectEntry.astro';
+import NoteEntry from '../../components/NoteEntry.astro';
+import DirectionalArrow from '../../components/DirectionalArrow.astro';
+import { locales, t, type Locale } from '../../i18n/dictionary';
+
+export function getStaticPaths() {
+  return locales.map((lang) => ({ params: { lang } }));
+}
+
+const locale = Astro.params.lang as Locale;
+const ui = t(locale);
+
+const allProjects = (await getCollection('projects')).sort(
+  (a, b) => a.data.order - b.data.order
+);
+
+const allNotes = (await getCollection('notes')).sort((a, b) =>
+  b.data.date.localeCompare(a.data.date)
+);
+const recentNotes = allNotes.slice(0, 3);
+---
+
+<BaseLayout locale={locale} title={ui.meta.homeTitle} description={ui.meta.homeDescription}>
+  <div class="container">
+    <!-- Opening Masthead -->
+    <section class="masthead-opening">
+      <div class="masthead-kicker">
+        <span class="meta-label">{ui.home.imprintLabel}</span>
+      </div>
+      <h1 class="masthead-title">
+        {
+          locale === 'ar' ? (
+            <span>واو لاب</span> /* <!-- AR: gözden geçirilecek --> */
+          ) : (
+            <span class="masthead-title-sc">Vaw Lab</span>
+          )
+        }
+      </h1>
+      <p class="masthead-lead">{ui.home.leadStatement}</p>
+    </section>
+
+    <!-- Why Vaw Lab (Editorial Rationale) -->
+    <section class="editorial-section" aria-labelledby="why-heading">
+      <div class="editorial-grid">
+        <div class="section-aside">
+          <span class="meta-label">{ui.home.whyLabel}</span>
+          <h2 id="why-heading" class="section-heading">{ui.home.whyTitle}</h2>
+        </div>
+        <div class="editorial-prose">
+          <p>{ui.home.whyBody}</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Selected Catalogue Entries -->
+    <section class="editorial-section" aria-labelledby="catalog-heading">
+      <div class="editorial-grid">
+        <div class="section-aside">
+          <span class="meta-label">{ui.home.selectedProjectsLabel}</span>
+          <h2 id="catalog-heading" class="section-heading">{ui.home.selectedProjectsTitle}</h2>
+          <div class="aside-action">
+            <a href={`/${locale}/projects`} class="editorial-link">
+              <span>{ui.home.viewAllProjects}</span>
+              <DirectionalArrow variant="forward" />
+            </a>
+          </div>
+        </div>
+        <div>
+          {
+            allProjects.map((project) => (
+              <ProjectEntry
+                locale={locale}
+                order={project.data.order}
+                slug={project.data.slug}
+                title={project.data.title[locale]}
+                summary={project.data.summary[locale]}
+                category={project.data.category}
+                status={project.data.status}
+                headingLevel="h3"
+              />
+            ))
+          }
+        </div>
+      </div>
+    </section>
+
+    <!-- Latest Editorial Notes -->
+    <section class="editorial-section" aria-labelledby="notes-heading">
+      <div class="editorial-grid">
+        <div class="section-aside">
+          <span class="meta-label">{ui.home.latestNotesLabel}</span>
+          <h2 id="notes-heading" class="section-heading">{ui.home.latestNotesTitle}</h2>
+          <div class="aside-action">
+            <a href={`/${locale}/notes`} class="editorial-link">
+              <span>{ui.home.viewAllNotes}</span>
+              <DirectionalArrow variant="forward" />
+            </a>
+          </div>
+        </div>
+        <div>
+          {
+            recentNotes.map((note) => (
+              <NoteEntry
+                locale={locale}
+                slug={note.data.slug}
+                date={note.data.date}
+                title={note.data.title[locale]}
+                summary={note.data.summary[locale]}
+                headingLevel="h3"
+              />
+            ))
+          }
+        </div>
+      </div>
+    </section>
+  </div>
+</BaseLayout>
+
+<style>
+  .aside-action {
+    margin-block-start: 0.85rem;
+  }
+</style>

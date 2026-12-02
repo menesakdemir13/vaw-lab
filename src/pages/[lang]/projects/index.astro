@@ -1,0 +1,12 @@
+---
+import CatalogView from '../../../components/CatalogView.astro';
+import { locales, type Locale } from '../../../i18n/dictionary';
+
+export function getStaticPaths() {
+  return locales.map((lang) => ({ params: { lang } }));
+}
+
+const locale = Astro.params.lang as Locale;
+---
+
+<CatalogView locale={locale} />

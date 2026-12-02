@@ -1,0 +1,110 @@
+---
+import { getCollection, getEntry, render } from 'astro:content';
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import DirectionalArrow from '../../../components/DirectionalArrow.astro';
+import { formatFullDate, locales, t, type Locale } from '../../../i18n/dictionary';
+
+export async function getStaticPaths() {
+  const notes = await getCollection('notes');
+  return locales.flatMap((lang) =>
+    notes.map((note) => ({
+      params: { lang, slug: note.data.slug },
+      props: { note },
+    }))
+  );
+}
+
+const locale = Astro.params.lang as Locale;
+const { note } = Astro.props;
+const ui = t(locale);
+
+const translationEntry =
+  locale !== 'en'
+    ? await getEntry('noteTranslations', `${note.data.slug}.${locale}`)
+    : undefined;
+
+const rendered = await render(translationEntry ?? note);
+const { Content } = rendered;
+const isFallbackEnglish = locale !== 'en' && !translationEntry;
+
+const pageTitle = `${note.data.title[locale]} — ${ui.siteName}`;
+const pageDescription = note.data.summary[locale];
+---
+
+<BaseLayout locale={locale} title={pageTitle} description={pageDescription}>
+  <div class="container">
+    <article class="note-article">
+      <div class="note-back">
+        <a href={`/${locale}/notes`} class="editorial-link">
+          <DirectionalArrow variant="back" />
+          <span>{ui.notes.backToNotes}</span>
+        </a>
+      </div>
+
+      <header class="note-header">
+        <p class="note-meta">
+          <span class="meta-label">{ui.notes.publishedOn}:</span>{' '}
+          <time class="rubric-num" datetime={note.data.date}>
+            {formatFullDate(note.data.date, locale)}
+          </time>
+        </p>
+        <h1 class="note-detail-title">{note.data.title[locale]}</h1>
+        <p class="note-detail-lead">{note.data.summary[locale]}</p>
+      </header>
+
+      <hr class="hairline note-divider" />
+
+      <div
+        class="editorial-prose"
+        lang={isFallbackEnglish ? 'en' : undefined}
+        dir={isFallbackEnglish ? 'ltr' : undefined}
+      >
+        <Content />
+      </div>
+    </article>
+  </div>
+</BaseLayout>
+
+<style>
+  .note-article {
+    padding-block: clamp(2rem, 4.5vw, 3.5rem) 1rem;
+  }
+
+  .note-back {
+    margin-block-end: 2rem;
+  }
+
+  .note-header {
+    max-inline-size: 46rem;
+  }
+
+  .note-meta {
+    margin-block-end: 0.65rem;
+  }
+
+  .note-detail-title {
+    font-size: clamp(2rem, 1.65rem + 1.8vw, 3.2rem);
+    line-height: 1.15;
+    margin-block-end: 1rem;
+  }
+
+  :global(html[lang='ar']) .note-detail-title {
+    line-height: 1.45;
+  }
+
+  .note-detail-lead {
+    font-family: var(--font-heading);
+    font-size: clamp(1.18rem, 1.08rem + 0.45vw, 1.45rem);
+    line-height: 1.5;
+    color: var(--color-muted);
+    margin: 0;
+  }
+
+  :global(html[lang='ar']) .note-detail-lead {
+    line-height: 1.78;
+  }
+
+  .note-divider {
+    margin-block: 2rem 2.25rem;
+  }
+</style>

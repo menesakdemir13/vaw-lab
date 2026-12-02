@@ -1,0 +1,51 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { locales, t, type Locale } from '../../i18n/dictionary';
+
+export function getStaticPaths() {
+  return locales.map((lang) => ({ params: { lang } }));
+}
+
+const locale = Astro.params.lang as Locale;
+const ui = t(locale);
+---
+
+<BaseLayout locale={locale} title={ui.meta.contactTitle} description={ui.meta.contactDescription}>
+  <div class="container">
+    <header class="page-header">
+      <span class="meta-label">{ui.contact.label}</span>
+      <h1 class="page-title">{ui.contact.title}</h1>
+      <p class="page-intro">{ui.contact.intro}</p>
+    </header>
+
+    <section class="editorial-section" aria-labelledby="email-heading">
+      <div class="editorial-grid">
+        <div class="section-aside">
+          <span class="meta-label">{ui.contact.emailLabel}</span>
+          <h2 id="email-heading" class="section-heading">
+            <a href="mailto:hello@example.com" class="contact-email" lang="en" dir="ltr">
+              hello@example.com
+            </a>
+          </h2>
+        </div>
+        <div class="editorial-prose">
+          <p class="contact-note">{ui.contact.emailNote}</p>
+        </div>
+      </div>
+    </section>
+  </div>
+</BaseLayout>
+
+<style>
+  .contact-email {
+    font-family: var(--font-mono);
+    font-size: clamp(1.15rem, 1rem + 0.6vw, 1.45rem);
+    color: var(--color-rubric);
+    text-decoration-color: var(--color-rubric);
+    word-break: break-all;
+  }
+
+  .contact-note {
+    color: var(--color-muted);
+  }
+</style>

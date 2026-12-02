@@ -1,0 +1,68 @@
+---
+interface Props {
+  variant?: 'forward' | 'back' | 'external';
+}
+
+const { variant = 'forward' } = Astro.props;
+---
+
+{
+  variant === 'forward' && (
+    <svg
+      class="icon-dir"
+      width="14"
+      height="14"
+      viewBox="0 0 16 16"
+      fill="none"
+      xmlns="http://www.w3.org/2000/svg"
+      aria-hidden="true"
+    >
+      <path
+        d="M2.5 8H13.5M13.5 8L9 3.5M13.5 8L9 12.5"
+        stroke="currentColor"
+        stroke-width="1.25"
+        stroke-linecap="square"
+      />
+    </svg>
+  )
+}
+{
+  variant === 'back' && (
+    <svg
+      class="icon-dir"
+      width="14"
+      height="14"
+      viewBox="0 0 16 16"
+      fill="none"
+      xmlns="http://www.w3.org/2000/svg"
+      aria-hidden="true"
+    >
+      <path
+        d="M13.5 8H2.5M2.5 8L7 3.5M2.5 8L7 12.5"
+        stroke="currentColor"
+        stroke-width="1.25"
+        stroke-linecap="square"
+      />
+    </svg>
+  )
+}
+{
+  variant === 'external' && (
+    <svg
+      class="icon-dir"
+      width="13"
+      height="13"
+      viewBox="0 0 16 16"
+      fill="none"
+      xmlns="http://www.w3.org/2000/svg"
+      aria-hidden="true"
+    >
+      <path
+        d="M4 12L12 4M12 4H5.5M12 4V10.5"
+        stroke="currentColor"
+        stroke-width="1.25"
+        stroke-linecap="square"
+      />
+    </svg>
+  )
+}

@@ -1,0 +1,136 @@
+---
+import '@fontsource-variable/eb-garamond';
+import '@fontsource-variable/source-serif-4/opsz.css';
+import '@fontsource/ibm-plex-mono/400.css';
+import '@fontsource/ibm-plex-mono/500.css';
+import '@fontsource/amiri/arabic-400.css';
+import '@fontsource-variable/noto-naskh-arabic';
+import '../styles/global.css';
+
+import Emblem from '../components/Emblem.astro';
+import DirectionalArrow from '../components/DirectionalArrow.astro';
+import { dictionary } from '../i18n/dictionary';
+---
+
+<!doctype html>
+<html lang="en" dir="ltr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>404 — Vaw Lab</title>
+    <meta name="robots" content="noindex" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  </head>
+  <body>
+    <header class="nf-header">
+      <div class="container nf-header-inner">
+        <a href="/en" class="nf-brand">
+          <Emblem size="md" />
+        </a>
+        <span class="rubric-num">404</span>
+      </div>
+    </header>
+
+    <main id="main-content" class="container nf-main">
+      <div class="nf-grid">
+        <section class="nf-panel" lang="en" dir="ltr">
+          <span class="rubric-num">{dictionary.en.notFound.code}</span>
+          <h1 class="nf-title">{dictionary.en.notFound.title}</h1>
+          <p class="nf-body">{dictionary.en.notFound.body}</p>
+          <a href="/en" class="editorial-link">
+            <span>{dictionary.en.notFound.returnHome}</span>
+            <DirectionalArrow variant="forward" />
+          </a>
+        </section>
+
+        <section class="nf-panel" lang="tr" dir="ltr">
+          <span class="rubric-num">{dictionary.tr.notFound.code}</span>
+          <h2 class="nf-title">{dictionary.tr.notFound.title}</h2>
+          <p class="nf-body">{dictionary.tr.notFound.body}</p>
+          <a href="/tr" class="editorial-link">
+            <span>{dictionary.tr.notFound.returnHome}</span>
+            <DirectionalArrow variant="forward" />
+          </a>
+        </section>
+
+        <section class="nf-panel nf-panel--ar" lang="ar" dir="rtl">
+          <span class="rubric-num">{dictionary.ar.notFound.code}</span>
+          <h2 class="nf-title nf-title--ar">{dictionary.ar.notFound.title}</h2>
+          <p class="nf-body nf-body--ar">{dictionary.ar.notFound.body}</p>
+          <a href="/ar" class="editorial-link nf-link--ar">
+            <span>{dictionary.ar.notFound.returnHome}</span>
+            <DirectionalArrow variant="forward" />
+          </a>
+        </section>
+      </div>
+    </main>
+  </body>
+</html>
+
+<style>
+  .nf-header {
+    border-block-end: 1px solid var(--color-rule);
+    padding-block: 1.15rem;
+  }
+
+  .nf-header-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .nf-brand {
+    text-decoration: none;
+  }
+
+  .nf-main {
+    padding-block: clamp(2.5rem, 6vw, 5rem);
+  }
+
+  .nf-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 2.25rem;
+  }
+
+  @media (min-width: 56rem) {
+    .nf-grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      column-gap: 2.5rem;
+    }
+  }
+
+  .nf-panel {
+    padding-block-start: 1.25rem;
+    border-block-start: 1px solid var(--color-rule);
+  }
+
+  .nf-title {
+    font-size: 1.65rem;
+    line-height: 1.25;
+    margin-block: 0.5rem 0.75rem;
+  }
+
+  .nf-title--ar {
+    font-family: var(--font-heading-ar);
+    line-height: 1.48;
+  }
+
+  .nf-body {
+    color: var(--color-muted);
+    font-size: 0.98rem;
+    margin-block-end: 1.25rem;
+  }
+
+  .nf-body--ar {
+    font-family: var(--font-body-ar);
+    line-height: 1.85;
+  }
+
+  .nf-link--ar {
+    font-family: var(--font-body-ar);
+    font-size: 0.92rem;
+    letter-spacing: 0;
+    text-transform: none;
+  }
+</style>

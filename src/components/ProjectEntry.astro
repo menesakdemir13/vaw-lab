@@ -1,0 +1,147 @@
+---
+import DirectionalArrow from './DirectionalArrow.astro';
+import {
+  formatCatalogNumber,
+  t,
+  type Locale,
+  type ProjectCategory,
+  type ProjectStatus,
+} from '../i18n/dictionary';
+
+interface Props {
+  locale: Locale;
+  order: number;
+  slug: string;
+  title: string;
+  summary: string;
+  category: ProjectCategory;
+  status: ProjectStatus;
+  headingLevel?: 'h2' | 'h3';
+}
+
+const {
+  locale,
+  order,
+  slug,
+  title,
+  summary,
+  category,
+  status,
+  headingLevel = 'h3',
+} = Astro.props;
+
+const ui = t(locale);
+const HeadingTag = headingLevel;
+const detailHref = `/${locale}/projects/${slug}`;
+---
+
+<article class="catalog-entry">
+  <div class="entry-num-col">
+    <span class="rubric-num">{formatCatalogNumber(order, locale)}</span>
+  </div>
+
+  <div class="entry-main-col">
+    <HeadingTag class="entry-title">
+      <a href={detailHref} class="entry-title-link">
+        <span>{title}</span>
+        <span class="entry-arrow" aria-hidden="true">
+          <DirectionalArrow variant="forward" />
+        </span>
+      </a>
+    </HeadingTag>
+    <p class="entry-summary">{summary}</p>
+  </div>
+
+  <div class="entry-meta-col">
+    <span class="meta-label entry-category">{ui.catalog.categories[category]}</span>
+    <span class:list={['status-tag', `status-tag--${status}`]}>
+      {ui.catalog.statuses[status]}
+    </span>
+  </div>
+</article>
+
+<style>
+  .catalog-entry {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 0.65rem;
+    padding-block: 1.5rem;
+    border-block-end: 1px solid var(--color-rule);
+  }
+
+  .catalog-entry:first-child {
+    border-block-start: 1px solid var(--color-rule);
+  }
+
+  @media (min-width: 44rem) {
+    .catalog-entry {
+      grid-template-columns: 5.5rem minmax(0, 1fr) auto;
+      column-gap: 1.5rem;
+      align-items: baseline;
+      padding-block: 1.75rem;
+    }
+  }
+
+  .entry-num-col {
+    padding-block-start: 0.15rem;
+  }
+
+  .entry-title {
+    font-size: clamp(1.42rem, 1.25rem + 0.6vw, 1.78rem);
+    line-height: 1.24;
+    margin-block-end: 0.45rem;
+  }
+
+  :global(html[lang='ar']) .entry-title {
+    line-height: 1.5;
+  }
+
+  .entry-title-link {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 0.5rem;
+    text-decoration: none;
+    border-block-end: 1px solid transparent;
+  }
+
+  .entry-title-link:hover {
+    color: var(--color-rubric);
+    border-block-end-color: var(--color-rubric);
+  }
+
+  .entry-arrow {
+    color: var(--color-muted);
+    opacity: 0.65;
+    transition: color 0.15s ease, opacity 0.15s ease;
+  }
+
+  .entry-title-link:hover .entry-arrow {
+    color: var(--color-rubric);
+    opacity: 1;
+  }
+
+  .entry-summary {
+    margin: 0;
+    color: var(--color-muted);
+    font-size: 0.98rem;
+    max-inline-size: 54ch;
+  }
+
+  .entry-meta-col {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem 1rem;
+    margin-block-start: 0.25rem;
+  }
+
+  @media (min-width: 44rem) {
+    .entry-meta-col {
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 0.4rem;
+      margin-block-start: 0;
+      text-align: end;
+    }
+  }
+</style>

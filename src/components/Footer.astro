@@ -1,0 +1,120 @@
+---
+import Emblem from './Emblem.astro';
+import { t, type Locale } from '../i18n/dictionary';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const ui = t(locale);
+const year = 2026;
+---
+
+<footer class="site-colophon">
+  <div class="container">
+    <div class="colophon-header">
+      <span class="meta-label">{ui.colophon.label}</span>
+      <span class="colophon-year" lang="en" dir="ltr">MMXXVI · {year}</span>
+    </div>
+
+    <div class="colophon-grid">
+      <div class="colophon-brand">
+        <Emblem size="sm" label={ui.a11y.emblemAlt} />
+        <p class="colophon-imprint">{ui.colophon.imprint}</p>
+        <p class="colophon-rights">{ui.colophon.rights}</p>
+      </div>
+
+      <div class="colophon-block">
+        <span class="meta-label">{ui.colophon.typographyLabel}</span>
+        <p class="colophon-detail">{ui.colophon.typographyText}</p>
+      </div>
+
+      <div class="colophon-block">
+        <span class="meta-label">{ui.colophon.correspondenceLabel}</span>
+        <p class="colophon-detail">
+          <a href="mailto:hello@example.com" class="colophon-mail" dir="ltr" lang="en">
+            hello@example.com
+          </a>
+        </p>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<style>
+  .site-colophon {
+    margin-block-start: clamp(3.5rem, 7vw, 6rem);
+    border-block-start: 1px solid var(--color-rule);
+    padding-block: 2.25rem 3.25rem;
+  }
+
+  .colophon-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding-block-end: 1.5rem;
+    margin-block-end: 1.75rem;
+    border-block-end: 1px solid var(--color-rule);
+  }
+
+  .colophon-year {
+    font-family: var(--font-mono);
+    font-size: 0.73rem;
+    letter-spacing: 0.1em;
+    color: var(--color-rubric);
+  }
+
+  .colophon-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.75rem;
+  }
+
+  @media (min-width: 52rem) {
+    .colophon-grid {
+      grid-template-columns: 5fr 4fr 3fr;
+      column-gap: 2.5rem;
+    }
+  }
+
+  .colophon-brand {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.65rem;
+  }
+
+  .colophon-imprint {
+    font-size: 0.96rem;
+    color: var(--color-ink);
+    margin: 0;
+  }
+
+  .colophon-rights {
+    font-size: 0.88rem;
+    color: var(--color-muted);
+    margin: 0;
+  }
+
+  .colophon-block {
+    display: flex;
+    flex-direction: column;
+    gap: 0.45rem;
+  }
+
+  .colophon-detail {
+    font-size: 0.92rem;
+    color: var(--color-muted);
+    line-height: 1.6;
+    margin: 0;
+  }
+
+  .colophon-mail {
+    font-family: var(--font-mono);
+    font-size: 0.84rem;
+    color: var(--color-ink);
+    text-decoration-color: var(--color-rubric);
+  }
+</style>

@@ -1,0 +1,52 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import DirectionalArrow from '../../components/DirectionalArrow.astro';
+import { locales, t, type Locale } from '../../i18n/dictionary';
+
+export function getStaticPaths() {
+  return locales.map((lang) => ({ params: { lang } }));
+}
+
+const locale = Astro.params.lang as Locale;
+const ui = t(locale);
+---
+
+<BaseLayout
+  locale={locale}
+  title={ui.meta.notFoundTitle}
+  description={ui.meta.notFoundDescription}
+  noindex={true}
+>
+  <div class="container">
+    <section class="not-found-section">
+      <span class="rubric-num">{ui.notFound.code}</span>
+      <h1 class="page-title">{ui.notFound.title}</h1>
+      <p class="page-intro">{ui.notFound.body}</p>
+
+      <div class="not-found-actions">
+        <a href={`/${locale}`} class="editorial-link">
+          <span>{ui.notFound.returnHome}</span>
+          <DirectionalArrow variant="forward" />
+        </a>
+        <a href={`/${locale}/projects`} class="editorial-link">
+          <span>{ui.notFound.browseCatalog}</span>
+          <DirectionalArrow variant="forward" />
+        </a>
+      </div>
+    </section>
+  </div>
+</BaseLayout>
+
+<style>
+  .not-found-section {
+    padding-block: clamp(3.5rem, 8vw, 6.5rem);
+    max-inline-size: 42rem;
+  }
+
+  .not-found-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.5rem;
+    margin-block-start: 2rem;
+  }
+</style>

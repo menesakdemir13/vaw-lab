@@ -1,6 +1,5 @@
 ---
 import Emblem from './Emblem.astro';
-import { WAW_PATH, WAW_VIEWBOX } from '../lib/waw';
 import { contactEmail, locales, switchLocalePath, t, type Locale } from '../i18n/dictionary';
 
 interface Props {
@@ -22,10 +21,6 @@ const navItems = [
 ---
 
 <footer class="footer">
-  <svg class="footer__waw" viewBox={WAW_VIEWBOX} aria-hidden="true">
-    <path d={WAW_PATH}></path>
-  </svg>
-
   <div class="container footer__inner">
     <p class="footer__statement">{ui.footer.statement}</p>
 
@@ -90,17 +85,6 @@ const navItems = [
     isolation: isolate;
   }
 
-  .footer__waw {
-    position: absolute;
-    z-index: -1;
-    inset-block-start: -8%;
-    inset-inline-end: -6%;
-    block-size: 130%;
-    inline-size: auto;
-    fill: none;
-    stroke: rgba(243, 238, 228, 0.09);
-    stroke-width: 0.18;
-  }
 
   .footer__inner {
     padding-block: clamp(4rem, 9vw, 7.5rem) 2rem;

@@ -189,8 +189,12 @@ function isActive(href: string, exact: boolean): boolean {
     flex-shrink: 0;
   }
 
-  .brand:hover :global(.emblem__mark) {
-    transform: rotate(-8deg) scale(1.06);
+  .brand {
+    transition: opacity 0.2s ease;
+  }
+
+  .brand:hover {
+    opacity: 0.8;
   }
 
   .site-nav {

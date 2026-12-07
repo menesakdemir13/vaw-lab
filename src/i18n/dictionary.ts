@@ -108,7 +108,7 @@ export const dictionary = {
       openMenu: 'Menu',
       closeMenu: 'Close',
       categoryFilter: 'Filter catalogue by category',
-      emblemAlt: 'Vaw Lab emblem — Arabic letter Waw',
+      emblemAlt: 'Vaw Lab logo',
       backToTop: 'Back to top',
     },
     nav: {
@@ -129,12 +129,8 @@ export const dictionary = {
     home: {
       kicker: 'Digital works in Islamic economics & commercial jurisprudence',
       heroLine1: 'Classical sources',
-      heroLine2: 'digital instruments.',
+      heroLine2: 'and digital instruments.',
       heroSentence: 'Classical sources and digital instruments.',
-      wawWord: 'wāw',
-      wawPos: 'conj.',
-      wawDefinition:
-        'The twenty-seventh letter of the Arabic alphabet. On its own it means “and”: the letter that joins one thing to the next.',
       leadStatement:
         'Vaw Lab is an independent imprint building research databases, calculation tools and structured learning applications for Islamic economics, fiqh al-muamalat and Arabic. Each work connects a classical body of knowledge to the people who need to use it today.',
       ctaCatalogue: 'Browse the catalogue',
@@ -296,7 +292,7 @@ export const dictionary = {
       openMenu: 'Menü',
       closeMenu: 'Kapat',
       categoryFilter: 'Kataloğu kategoriye göre süz',
-      emblemAlt: 'Vaw Lab amblemi — Arapça Vav harfi',
+      emblemAlt: 'Vaw Lab logosu',
       backToTop: 'Başa dön',
     },
     nav: {
@@ -317,12 +313,8 @@ export const dictionary = {
     home: {
       kicker: 'İslam iktisadı ve muamelât fıkhında dijital çalışmalar',
       heroLine1: 'Klasik kaynaklar',
-      heroLine2: 'dijital araçlar.',
+      heroLine2: 've dijital araçlar.',
       heroSentence: 'Klasik kaynaklar ve dijital araçlar.',
-      wawWord: 'vâv',
-      wawPos: 'bağlaç',
-      wawDefinition:
-        'Arap alfabesinin yirmi yedinci harfi. Tek başına “ve” anlamına gelir: bir şeyi ötekine bağlayan harftir.',
       leadStatement:
         'Vaw Lab; İslam iktisadı, muamelât fıkhı ve Arapça alanlarında araştırma veri tabanları, hesaplama araçları ve yapılandırılmış öğretim uygulamaları üreten bağımsız bir çatı kuruluştur. Her çalışma, klasik bir ilim birikimini bugün ona ihtiyaç duyanlarla buluşturur.',
       ctaCatalogue: 'Kataloğa göz at',
@@ -484,7 +476,7 @@ export const dictionary = {
       openMenu: 'القائمة', /* <!-- AR: gözden geçirilecek --> */
       closeMenu: 'إغلاق', /* <!-- AR: gözden geçirilecek --> */
       categoryFilter: 'تصفية الفهرس حسب التصنيف', /* <!-- AR: gözden geçirilecek --> */
-      emblemAlt: 'شعار واو لاب — حرف الواو العربي', /* <!-- AR: gözden geçirilecek --> */
+      emblemAlt: 'شعار واو لاب', /* <!-- AR: gözden geçirilecek --> */
       backToTop: 'العودة إلى الأعلى', /* <!-- AR: gözden geçirilecek --> */
     },
     nav: {
@@ -505,12 +497,8 @@ export const dictionary = {
     home: {
       kicker: 'أعمال رقمية في الاقتصاد الإسلامي وفقه المعاملات', /* <!-- AR: gözden geçirilecek --> */
       heroLine1: 'المصادر الأصيلة', /* <!-- AR: gözden geçirilecek --> */
-      heroLine2: 'الأدوات الرقمية.', /* <!-- AR: gözden geçirilecek --> */
+      heroLine2: 'والأدوات الرقمية.', /* <!-- AR: gözden geçirilecek --> */
       heroSentence: 'المصادر الأصيلة والأدوات الرقمية.', /* <!-- AR: gözden geçirilecek --> */
-      wawWord: 'الواو', /* <!-- AR: gözden geçirilecek --> */
-      wawPos: 'حرف عطف', /* <!-- AR: gözden geçirilecek --> */
-      wawDefinition:
-        'الحرف السابع والعشرون من حروف الهجاء العربية، وهو في العطف يفيد مطلق الجمع: يصل الشيءَ بالشيء.', /* <!-- AR: gözden geçirilecek --> */
       leadStatement:
         'واو لاب مؤسسةٌ مستقلة تُعنى ببناء قواعد البيانات العلمية، وأدوات الحساب الشرعي، والبرامج التعليمية في الاقتصاد الإسلامي وفقه المعاملات وتعليم العربية؛ يصل كلُّ عملٍ منها تراثاً علمياً أصيلاً بمن يحتاج إليه اليوم.', /* <!-- AR: gözden geçirilecek --> */
       ctaCatalogue: 'تصفّح الفهرس', /* <!-- AR: gözden geçirilecek --> */

@@ -1,11 +1,14 @@
 ---
+/** A full-width catalogue row: thumbnail cover, number, title, summary and status. */
 import DirectionalArrow from './DirectionalArrow.astro';
+import ProjectCover from './ProjectCover.astro';
 import {
-  formatCatalogNumber,
+  formatIndex,
   t,
   type Locale,
   type ProjectCategory,
   type ProjectStatus,
+  type ProjectTone,
 } from '../i18n/dictionary';
 
 interface Props {
@@ -13,9 +16,11 @@ interface Props {
   order: number;
   slug: string;
   title: string;
+  titleAr: string;
   summary: string;
   category: ProjectCategory;
   status: ProjectStatus;
+  tone: ProjectTone;
   headingLevel?: 'h2' | 'h3';
 }
 
@@ -24,124 +29,163 @@ const {
   order,
   slug,
   title,
+  titleAr,
   summary,
   category,
   status,
+  tone,
   headingLevel = 'h3',
 } = Astro.props;
 
 const ui = t(locale);
 const HeadingTag = headingLevel;
-const detailHref = `/${locale}/projects/${slug}`;
 ---
 
-<article class="catalog-entry">
-  <div class="entry-num-col">
-    <span class="rubric-num">{formatCatalogNumber(order, locale)}</span>
+<a href={`/${locale}/projects/${slug}`} class="row" data-reveal>
+  <div class="row__thumb">
+    <ProjectCover
+      locale={locale}
+      order={order}
+      slug={slug}
+      titleAr={titleAr}
+      titleLatin={title}
+      category={category}
+      tone={tone}
+      size="sm"
+    />
   </div>
-
-  <div class="entry-main-col">
-    <HeadingTag class="entry-title">
-      <a href={detailHref} class="entry-title-link">
-        <span>{title}</span>
-        <span class="entry-arrow" aria-hidden="true">
-          <DirectionalArrow variant="forward" />
-        </span>
-      </a>
-    </HeadingTag>
-    <p class="entry-summary">{summary}</p>
+  <span class="row__num num">{formatIndex(order, locale)}</span>
+  <div class="row__main">
+    <HeadingTag class="row__title">{title}</HeadingTag>
+    <p class="row__summary">{summary}</p>
   </div>
-
-  <div class="entry-meta-col">
-    <span class="meta-label entry-category">{ui.catalog.categories[category]}</span>
-    <span class:list={['status-tag', `status-tag--${status}`]}>
-      {ui.catalog.statuses[status]}
-    </span>
+  <div class="row__meta">
+    <span class="label">{ui.catalog.categories[category]}</span>
+    <span class:list={['status', `status--${status}`]}>{ui.catalog.statuses[status]}</span>
   </div>
-</article>
+  <span class="row__go" aria-hidden="true">
+    <DirectionalArrow variant="forward" />
+  </span>
+</a>
 
 <style>
-  .catalog-entry {
+  .row {
+    position: relative;
     display: grid;
-    grid-template-columns: 1fr;
-    gap: 0.65rem;
+    grid-template-columns: 4.5rem minmax(0, 1fr);
+    grid-template-areas:
+      'thumb main'
+      'thumb meta';
+    column-gap: 1.25rem;
+    row-gap: 0.75rem;
     padding-block: 1.5rem;
-    border-block-end: 1px solid var(--color-rule);
-  }
-
-  .catalog-entry:first-child {
-    border-block-start: 1px solid var(--color-rule);
-  }
-
-  @media (min-width: 44rem) {
-    .catalog-entry {
-      grid-template-columns: 5.5rem minmax(0, 1fr) auto;
-      column-gap: 1.5rem;
-      align-items: baseline;
-      padding-block: 1.75rem;
-    }
-  }
-
-  .entry-num-col {
-    padding-block-start: 0.15rem;
-  }
-
-  .entry-title {
-    font-size: clamp(1.42rem, 1.25rem + 0.6vw, 1.78rem);
-    line-height: 1.24;
-    margin-block-end: 0.45rem;
-  }
-
-  :global(html[lang='ar']) .entry-title {
-    line-height: 1.5;
-  }
-
-  .entry-title-link {
-    display: inline-flex;
-    align-items: baseline;
-    gap: 0.5rem;
+    border-block-end: 1px solid var(--line);
     text-decoration: none;
-    border-block-end: 1px solid transparent;
+    color: var(--ink);
+    isolation: isolate;
   }
 
-  .entry-title-link:hover {
-    color: var(--color-rubric);
-    border-block-end-color: var(--color-rubric);
+  .row::before {
+    content: '';
+    position: absolute;
+    inset: 0 calc(var(--gutter) * -0.5);
+    z-index: -1;
+    background: var(--paper-2);
+    opacity: 0;
+    transition: opacity 0.3s ease;
   }
 
-  .entry-arrow {
-    color: var(--color-muted);
-    opacity: 0.65;
-    transition: color 0.15s ease, opacity 0.15s ease;
-  }
-
-  .entry-title-link:hover .entry-arrow {
-    color: var(--color-rubric);
+  .row:hover::before {
     opacity: 1;
   }
 
-  .entry-summary {
-    margin: 0;
-    color: var(--color-muted);
-    font-size: 0.98rem;
-    max-inline-size: 54ch;
+  .row__thumb {
+    grid-area: thumb;
+    align-self: start;
   }
 
-  .entry-meta-col {
+  .row__num {
+    display: none;
+  }
+
+  .row__main {
+    grid-area: main;
+  }
+
+  .row__title {
+    font-size: clamp(1.6rem, 1.2rem + 1.6vw, 2.6rem);
+    line-height: 1.05;
+    letter-spacing: -0.02em;
+    margin-block-end: 0.5rem;
+    transition: color 0.25s ease;
+  }
+
+  :global(html[lang='ar']) .row__title {
+    line-height: 1.4;
+    letter-spacing: 0;
+  }
+
+  .row:hover .row__title {
+    color: var(--vermilion);
+  }
+
+  .row__summary {
+    color: var(--ink-2);
+    max-inline-size: 52ch;
+    margin: 0;
+  }
+
+  .row__meta {
+    grid-area: meta;
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    gap: 0.5rem 1rem;
-    margin-block-start: 0.25rem;
+    gap: 0.5rem 1.25rem;
   }
 
-  @media (min-width: 44rem) {
-    .entry-meta-col {
+  .row__go {
+    display: none;
+  }
+
+  @media (min-width: 52rem) {
+    .row {
+      grid-template-columns: 6.5rem 3.5rem minmax(0, 1fr) 11rem 3rem;
+      grid-template-areas: 'thumb num main meta go';
+      align-items: center;
+      column-gap: 1.75rem;
+      padding-block: 1.75rem;
+    }
+
+    .row__num {
+      display: block;
+      grid-area: num;
+      font-size: 1.6rem;
+      color: var(--ink-3);
+      align-self: start;
+      padding-block-start: 0.2rem;
+    }
+
+    .row__meta {
       flex-direction: column;
-      align-items: flex-end;
-      gap: 0.4rem;
-      margin-block-start: 0;
-      text-align: end;
+      align-items: flex-start;
+      gap: 0.45rem;
+    }
+
+    .row__go {
+      grid-area: go;
+      display: grid;
+      place-items: center;
+      inline-size: 3rem;
+      block-size: 3rem;
+      border: 1px solid var(--line-strong);
+      border-radius: 50%;
+      transition: background-color 0.3s var(--ease-out), border-color 0.3s var(--ease-out), color 0.3s;
+    }
+
+    .row:hover .row__go {
+      background: var(--vermilion);
+      border-color: var(--vermilion);
+      color: var(--paper);
     }
   }
 </style>

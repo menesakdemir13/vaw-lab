@@ -20,6 +20,7 @@ const projects = defineCollection({
       z.date().transform((d) => d.toISOString().slice(0, 7)),
     ]),
     url: z.union([z.literal(''), z.string().url()]).default(''),
+    tone: z.enum(['malachite', 'vermilion', 'lapis', 'saffron', 'sand']).optional(),
     title: localizedString,
     summary: localizedString,
   }),

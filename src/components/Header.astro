@@ -167,7 +167,9 @@ function isActive(href: string, exact: boolean): boolean {
     position: sticky;
     inset-block-start: 0;
     z-index: 50;
-    background-color: var(--paper);
+    background-color: rgba(var(--paper-rgb), 0.82);
+    -webkit-backdrop-filter: saturate(1.6) blur(14px);
+    backdrop-filter: saturate(1.6) blur(14px);
     border-block-end: 1px solid transparent;
     transition: border-color 0.3s ease;
   }

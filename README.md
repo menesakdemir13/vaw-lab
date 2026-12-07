@@ -149,12 +149,12 @@ Projelerde olduğu gibi, notun uzun Markdown gövdesini Türkçeleştirmek ve Ar
 
 1. **Renk paleti:** `src/styles/global.css` dosyasının en üstündeki `:root` bloğunda tanımlıdır. Sitenin ana renkleri logodaki laciverte dayanır:
    ```css
-   --paper: #f3eee4;      /* Kâğıt zemini */
+   --paper: #f8f9fc;      /* Temiz, hafif soğuk beyaz zemin */
    --ink: #141a2a;        /* Metin (lacivert tonlu siyah) */
    --navy: #101e3a;       /* Logo rengi; düğmeler, koyu bantlar */
    --navy-deep: #0a1428;  /* Alt bilgi (footer) zemini */
-   --accent: #2a4d96;     /* Bağlantılar, vurgulu başlık kelimeleri, hover */
-   --spark: #c9431f;      /* Küçük sıcak dokunuşlar (aktif menü noktası, liste imleri) */
+   --accent: #2c56d8;     /* Bağlantılar, vurgulu başlık kelimeleri, hover */
+   --spark: #ef5a35;      /* Küçük sıcak dokunuşlar (aktif menü noktası, liste imleri) */
    ```
    Proje kapaklarının renkleri (`--malachite`, `--vermilion`, `--lapis`, `--saffron`, `--sand`) ayrıca tanımlıdır ve yalnızca kapaklarda kullanılır.
 

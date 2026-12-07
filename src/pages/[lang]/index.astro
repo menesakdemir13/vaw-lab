@@ -97,6 +97,9 @@ const recentNotes = allNotes.slice(0, 3);
         }
       </div>
     </div>
+    <div class="hero__ribbon" aria-hidden="true">
+      <span></span><span></span><span></span><span></span>
+    </div>
   </section>
 
   <!-- ============ Fields ============ -->
@@ -113,7 +116,7 @@ const recentNotes = allNotes.slice(0, 3);
       <ol class="fields__list">
         {
           ui.home.fields.map((field, i) => (
-            <li class="field" data-reveal style={`--reveal-delay: ${i * 120}`}>
+            <li class:list={['field', `field--${['malachite', 'vermilion', 'lapis'][i % 3]}`]} data-reveal style={`--reveal-delay: ${i * 120}`}>
               <span class="field__num num">{formatIndex(i + 1, locale)}</span>
               <span class="field__ar" lang="ar" dir="rtl">
                 {field.ar}
@@ -237,7 +240,42 @@ const recentNotes = allNotes.slice(0, 3);
     overflow: hidden;
     isolation: isolate;
     padding-block: clamp(3rem, 8vw, 7rem) clamp(3.5rem, 8vw, 7rem);
-    border-block-end: 1px solid var(--line);
+  }
+
+  /* Four cover tones as a thin ribbon closing the hero */
+  .hero__ribbon {
+    position: absolute;
+    inset-inline: 0;
+    inset-block-end: 0;
+    display: grid;
+    grid-template-columns: 3fr 1fr 2fr 1fr;
+    block-size: 6px;
+  }
+
+  .hero__ribbon span:nth-child(1) { background: var(--malachite); }
+  .hero__ribbon span:nth-child(2) { background: var(--vermilion); }
+  .hero__ribbon span:nth-child(3) { background: var(--lapis); }
+  .hero__ribbon span:nth-child(4) { background: var(--saffron); }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .hero__ribbon span {
+      transform-origin: left;
+      animation: grow 1.2s var(--ease-out) both;
+    }
+
+    :global([dir='rtl']) .hero__ribbon span {
+      transform-origin: right;
+    }
+
+    .hero__ribbon span:nth-child(2) { animation-delay: 0.08s; }
+    .hero__ribbon span:nth-child(3) { animation-delay: 0.16s; }
+    .hero__ribbon span:nth-child(4) { animation-delay: 0.24s; }
+  }
+
+  @keyframes grow {
+    from {
+      transform: scaleX(0);
+    }
   }
 
 
@@ -276,6 +314,7 @@ const recentNotes = allNotes.slice(0, 3);
 
   .hero__line-inner--2 {
     font-style: italic;
+    color: var(--accent);
   }
 
   :global(html[lang='ar']) .hero__line-inner--2 {
@@ -326,16 +365,20 @@ const recentNotes = allNotes.slice(0, 3);
     max-inline-size: 26rem;
     padding: 1rem;
     border: 1px solid var(--line);
-    background: var(--paper);
+    border-radius: 14px;
+    background: #fff;
+    box-shadow: 0 18px 40px -24px rgba(16, 30, 58, 0.35);
     text-decoration: none;
     color: var(--ink);
-    transition: border-color 0.3s ease, background-color 0.3s ease;
+    transition: border-color 0.3s ease, box-shadow 0.4s var(--ease-out), translate 0.4s var(--ease-out);
   }
 
   .featured:hover {
-    border-color: var(--navy);
-    background: var(--paper-2);
+    border-color: var(--accent);
+    box-shadow: 0 26px 50px -24px rgba(44, 86, 216, 0.45);
+    translate: 0 -3px;
   }
+
 
   .featured__cover {
     flex: 0 0 6.5rem;
@@ -453,9 +496,14 @@ const recentNotes = allNotes.slice(0, 3);
     display: flex;
     flex-direction: column;
     gap: 0.6rem;
+    --field-tone: var(--accent);
     padding: 2rem 0;
-    border-block-start: 1px solid var(--ink);
+    border-block-start: 3px solid var(--field-tone);
   }
+
+  .field--malachite { --field-tone: var(--malachite); }
+  .field--vermilion { --field-tone: var(--vermilion); }
+  .field--lapis { --field-tone: var(--lapis); }
 
   @media (min-width: 52rem) {
     .field {
@@ -470,14 +518,15 @@ const recentNotes = allNotes.slice(0, 3);
 
   .field__num {
     font-size: 0.95rem;
-    color: var(--ink-3);
+    color: var(--field-tone);
+    font-weight: 600;
   }
 
   .field__ar {
     font-family: var(--font-display-ar);
     font-size: clamp(2.1rem, 1.6rem + 1.6vw, 3rem);
     line-height: 1.5;
-    color: var(--accent);
+    color: var(--field-tone);
     margin-block: 0.5rem 0.25rem;
   }
 
@@ -566,7 +615,7 @@ const recentNotes = allNotes.slice(0, 3);
 
   .method__body {
     margin: 0;
-    color: rgba(243, 238, 228, 0.75);
+    color: rgba(var(--paper-rgb), 0.75);
     font-size: 1.06rem;
   }
 
@@ -592,7 +641,7 @@ const recentNotes = allNotes.slice(0, 3);
 
   .principle {
     padding-block-start: 1.5rem;
-    border-block-start: 1px solid rgba(243, 238, 228, 0.2);
+    border-block-start: 1px solid rgba(var(--paper-rgb), 0.2);
   }
 
   .principle__num {
@@ -611,7 +660,7 @@ const recentNotes = allNotes.slice(0, 3);
 
   .principle__text {
     margin: 0;
-    color: rgba(243, 238, 228, 0.72);
+    color: rgba(var(--paper-rgb), 0.72);
     font-size: 0.98rem;
   }
 

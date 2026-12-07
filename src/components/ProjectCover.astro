@@ -77,11 +77,12 @@ const lengthClass =
   .cover {
     --cover-bg: var(--malachite);
     --cover-fg: var(--paper);
-    --cover-line: rgba(243, 238, 228, 0.28);
+    --cover-line: rgba(var(--paper-rgb), 0.28);
     position: relative;
     display: grid;
     grid-template-rows: auto 1fr auto;
     aspect-ratio: 4 / 5;
+    border-radius: 10px;
     padding: clamp(1rem, 2vw, 1.5rem);
     background-color: var(--cover-bg);
     color: var(--cover-fg);
@@ -90,7 +91,7 @@ const lengthClass =
     container-type: inline-size;
     box-shadow:
       inset 0 0 0 1px rgba(0, 0, 0, 0.06),
-      0 1px 0 rgba(22, 21, 18, 0.04);
+      0 1px 0 rgba(15, 24, 48, 0.04);
   }
 
   /* Paper grain */
@@ -116,13 +117,13 @@ const lengthClass =
   .cover--saffron {
     --cover-bg: var(--saffron);
     --cover-fg: var(--ink);
-    --cover-line: rgba(22, 21, 18, 0.3);
+    --cover-line: rgba(15, 24, 48, 0.3);
   }
 
   .cover--sand {
     --cover-bg: var(--sand);
     --cover-fg: var(--ink);
-    --cover-line: rgba(22, 21, 18, 0.3);
+    --cover-line: rgba(15, 24, 48, 0.3);
   }
 
   :global(.cover__motif) {

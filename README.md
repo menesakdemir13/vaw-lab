@@ -46,6 +46,7 @@ status: planned
 category: database
 startDate: 2027-01
 url: ""
+tone: lapis          # isteğe bağlı: malachite | vermilion | lapis | saffron | sand
 title:
   en: "Project Title in English"
   tr: "Projenin Türkçe Başlığı"
@@ -74,7 +75,8 @@ Buraya projenin uzun açıklamasını (varsayılan olarak İngilizce Markdown) y
   - `education` (Eğitim)
 - `startDate`: `YYYY-AA` biçiminde başlangıç tarihi (ör. `2026-11`).
 - `url`: Proje yayındaysa tam web adresi (ör. `"https://ornek.vercel.app"`). Canlı adres henüz yoksa `""` bırakın; boş bırakıldığında detay sayfasında "Siteye Git" düğmesi gösterilmez.
-- `title` ve `summary`: `en`, `tr` ve `ar` alanlarının üçü de doldurulmalıdır.
+- `tone` *(isteğe bağlı)*: Proje kapağının rengi. `malachite` (yeşil), `vermilion` (kırmızı), `lapis` (lacivert), `saffron` (safran) veya `sand` (kum). Boş bırakılırsa renk, `order` sırasına göre otomatik atanır.
+- `title` ve `summary`: `en`, `tr` ve `ar` alanlarının üçü de doldurulmalıdır. **Arapça başlık (`title.ar`) proje kapağında rik'a hattıyla büyük olarak yazılır**; harekeler kapakta otomatik olarak gizlenir.
 
 ### Adım 2 (İsteğe Bağlı): Uzun Markdown açıklamasını Türkçe ve Arapça olarak ekleyin
 
@@ -133,33 +135,40 @@ Projelerde olduğu gibi, notun uzun Markdown gövdesini Türkçeleştirmek ve Ar
    - Editörünüzde tüm projede `AR: gözden geçirilecek` araması yaparak gözden geçirilecek bütün Arapça satırlara tek seferde ulaşabilirsiniz.
 
 3. **İletişim e-posta adresi (`hello@example.com`):**
-   - İletişim sayfasındaki adres: `src/pages/[lang]/contact.astro`
-   - Künye (footer) bölümündeki adres: `src/components/Footer.astro`
-   - Her iki dosyada `hello@example.com` ifadesini gerçek e-posta adresinizle değiştirmeniz yeterlidir.
+   - Tek bir yerde tanımlıdır: `src/i18n/dictionary.ts` dosyasındaki `contactEmail` sabiti.
+   - Bu değeri değiştirdiğinizde iletişim sayfası ve alt bilgi (footer) birlikte güncellenir.
 
 ---
 
-## (d) Renkler, Fontlar ve Amblem Nereden Değiştirilir?
+## (d) Tasarım: Renkler, Fontlar, Amblem
 
-1. **Renk Paleti ve Yazı Tipi Aileleri:**
-   - `src/styles/global.css` dosyasının en üstündeki `:root` bloğunda tanımlıdır:
-     ```css
-     :root {
-       --color-paper: #F4EFE4;   /* Kâğıt zemini */
-       --color-ink: #1C1A17;     /* Ana mürekkep / metin */
-       --color-muted: #6B645A;   /* İkincil metin */
-       --color-rule: #D8CFBF;    /* İnce ayırıcı çizgiler */
-       --color-rubric: #9B2B1E;  /* Kırmızı mürekkep vurgusu */
-     }
-     ```
+**Konsept:** Arapçada *vâv* (و) harfi tek başına "ve" anlamına gelir: bir şeyi ötekine bağlar. Tasarım bu fikir üzerine kuruludur: *Klasik kaynaklar **و** dijital araçlar.* Her proje, Arapça başlığı rik'a hattıyla yazılmış ve arkasında kategorisine özgü ince bir geometrik çizim bulunan bir **kitap kapağı** olarak sunulur:
+- Veri tabanı: sekiz köşeli yıldız (hatem) örgüsü
+- Araç: usturlap kadranı
+- Eğitim: iç içe sivri kemerler
 
-2. **Gömülü Font Paketleri (`@fontsource`):**
-   - Font CSS dosyaları `src/layouts/BaseLayout.astro` (ve kök `src/pages/404.astro`) dosyasının en üstünde içe aktarılır (`EB Garamond`, `Source Serif 4`, `IBM Plex Mono`, `Amiri`, `Noto Naskh Arabic`).
+1. **Renk paleti ve yazı tipi aileleri:** `src/styles/global.css` dosyasının en üstündeki `:root` bloğunda tanımlıdır:
+   ```css
+   --paper: #f3eee4;      /* Kâğıt zemini */
+   --ink: #161512;        /* Ana mürekkep */
+   --malachite: #0f3b33;  /* Derin yeşil */
+   --vermilion: #c9431f;  /* Zencefre (ana vurgu) */
+   --lapis: #22315c;      /* Lacivert */
+   --saffron: #d39a2c;    /* Safran */
+   --sand: #dccaa6;       /* Kum */
+   ```
 
-3. **Amblem, Favicon ve Open Graph Görseli:**
-   - Site içi SVG amblem bileşeni (Amiri `و` harfi + small-caps `Vaw Lab`): `src/components/Emblem.astro`
+2. **Yazı tipleri (`@fontsource`, sitenin içine gömülü):** `src/layouts/BaseLayout.astro` dosyasının en üstünde içe aktarılır.
+   - Latin başlıklar: **Newsreader** · Latin metin ve arayüz: **Schibsted Grotesk**
+   - Arapça başlıklar: **Reem Kufi** · Arapça metin: **Markazi Text** · Kapak hattı: **Aref Ruqaa**
+
+3. **Amblem ve görseller:**
+   - Vâv harfinin SVG çizimi: `src/lib/waw.ts` (logo, ana sayfa başlığı ve alt bilgideki büyük çizim aynı yolu kullanır)
+   - Logo bileşeni: `src/components/Emblem.astro` · Proje kapağı: `src/components/ProjectCover.astro` · Geometrik çizimler: `src/components/Motif.astro`
    - Sekme ikonu: `public/favicon.svg` ve `public/apple-touch-icon.png`
    - Sosyal medya paylaşım görseli (`1200x630`): `public/og-image.png`
+
+4. **Hareket:** Kaydırınca beliren öğeler (`data-reveal`), ana sayfa girişindeki vâv çizim animasyonu ve sayfa geçişleri (View Transitions) yalnızca CSS ve birkaç satır JavaScript ile yapılır. İşletim sisteminde "hareketi azalt" ayarı açık olan kullanıcılar için animasyonlar kapatılır.
 
 ---
 

@@ -11,16 +11,14 @@ export function getStaticPaths() {
 const locale = Astro.params.lang as Locale;
 const ui = t(locale);
 
-const notes = (await getCollection('notes')).sort((a, b) =>
-  b.data.date.localeCompare(a.data.date)
-);
+const notes = (await getCollection('notes')).sort((a, b) => b.data.date.localeCompare(a.data.date));
 ---
 
 <BaseLayout locale={locale} title={ui.meta.notesTitle} description={ui.meta.notesDescription}>
   <div class="container">
-    <header class="page-header">
-      <span class="meta-label">{ui.notes.label}</span>
-      <h1 class="page-title">{ui.notes.title}</h1>
+    <header class="page-head">
+      <span class="label label--rule label--accent">{ui.notes.label}</span>
+      <h1 class="page-title" set:html={ui.notes.title} />
       <p class="page-intro">{ui.notes.intro}</p>
     </header>
 
@@ -40,3 +38,13 @@ const notes = (await getCollection('notes')).sort((a, b) =>
     </section>
   </div>
 </BaseLayout>
+
+<style>
+  .notes-list {
+    padding-block: clamp(2rem, 4vw, 3rem) var(--section-space);
+  }
+
+  .notes-list :global(.note:first-child) {
+    border-block-start: 0;
+  }
+</style>

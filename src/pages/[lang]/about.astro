@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import { locales, t, type Locale } from '../../i18n/dictionary';
+import Motif from '../../components/Motif.astro';
+import { formatIndex, locales, t, type Locale } from '../../i18n/dictionary';
 
 export function getStaticPaths() {
   return locales.map((lang) => ({ params: { lang } }));
@@ -12,34 +13,144 @@ const ui = t(locale);
 
 <BaseLayout locale={locale} title={ui.meta.aboutTitle} description={ui.meta.aboutDescription}>
   <div class="container">
-    <header class="page-header">
-      <span class="meta-label">{ui.about.label}</span>
-      <h1 class="page-title">{ui.about.title}</h1>
+    <header class="page-head">
+      <span class="label label--rule label--accent">{ui.about.label}</span>
+      <h1 class="page-title about-title" set:html={ui.about.title} />
     </header>
 
-    <section class="editorial-section" aria-labelledby="purpose-heading">
-      <div class="editorial-grid">
-        <div class="section-aside">
-          <span class="rubric-num">{ui.about.purposeLabel}</span>
-          <h2 id="purpose-heading" class="section-heading">{ui.about.purposeTitle}</h2>
-        </div>
-        <div class="editorial-prose">
-          <p>{ui.about.purposeP1}</p>
+    <section class="chapter" aria-labelledby="purpose-heading" data-reveal>
+      <div class="chapter__aside">
+        <span class="chapter__num num">{formatIndex(1, locale)}</span>
+        <span class="label">{ui.about.purposeLabel}</span>
+      </div>
+      <div class="chapter__body">
+        <h2 id="purpose-heading" class="chapter__title">{ui.about.purposeTitle}</h2>
+        <div class="prose">
+          <p class="chapter__lead">{ui.about.purposeP1}</p>
           <p>{ui.about.purposeP2}</p>
         </div>
       </div>
     </section>
+  </div>
 
-    <section class="editorial-section" aria-labelledby="founder-heading">
-      <div class="editorial-grid">
-        <div class="section-aside">
-          <span class="rubric-num">{ui.about.founderLabel}</span>
-          <h2 id="founder-heading" class="section-heading">{ui.about.founderTitle}</h2>
-        </div>
-        <div class="editorial-prose">
+  <figure class="quote" data-reveal>
+    <div class="quote__art" aria-hidden="true">
+      <Motif variant="tool" />
+    </div>
+    <div class="container quote__inner">
+      <span class="quote__mark" aria-hidden="true">“</span>
+      <blockquote class="quote__text">{ui.about.quote}</blockquote>
+    </div>
+  </figure>
+
+  <div class="container">
+    <section class="chapter" aria-labelledby="founder-heading" data-reveal>
+      <div class="chapter__aside">
+        <span class="chapter__num num">{formatIndex(2, locale)}</span>
+        <span class="label">{ui.about.founderLabel}</span>
+      </div>
+      <div class="chapter__body">
+        <h2 id="founder-heading" class="chapter__title">{ui.about.founderTitle}</h2>
+        <div class="prose">
           <p>{ui.about.founderBody}</p>
         </div>
       </div>
     </section>
   </div>
+  <div class="spacer"></div>
 </BaseLayout>
+
+<style>
+  .about-title {
+    max-inline-size: 13ch;
+  }
+
+  .chapter {
+    display: grid;
+    gap: 1.5rem;
+    padding-block: clamp(3rem, 7vw, 6rem);
+  }
+
+  @media (min-width: 56rem) {
+    .chapter {
+      grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+      column-gap: 4rem;
+    }
+  }
+
+  .chapter__aside {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+
+  .chapter__num {
+    font-size: clamp(3.5rem, 2.5rem + 4vw, 6.5rem);
+    line-height: 0.9;
+    color: var(--vermilion);
+  }
+
+  .chapter__title {
+    font-size: clamp(1.9rem, 1.4rem + 2vw, 3rem);
+    margin-block-end: 1.75rem;
+  }
+
+  .chapter__lead {
+    font-family: var(--font-display);
+    font-size: 1.3em;
+    line-height: 1.45;
+  }
+
+  :global(html[lang='ar']) .chapter__lead {
+    font-family: var(--font-text-ar);
+    line-height: 1.75;
+  }
+
+  .quote {
+    position: relative;
+    margin: 0;
+    background: var(--vermilion);
+    color: var(--paper);
+    overflow: hidden;
+    isolation: isolate;
+  }
+
+  .quote__art {
+    position: absolute;
+    z-index: -1;
+    inset-block: -20%;
+    inset-inline-end: -8%;
+    inline-size: min(60%, 36rem);
+    color: rgba(243, 238, 228, 0.22);
+  }
+
+  .quote__inner {
+    padding-block: clamp(4rem, 10vw, 8rem);
+  }
+
+  .quote__mark {
+    display: block;
+    font-family: var(--font-display-latin);
+    font-size: 8rem;
+    line-height: 0.6;
+    opacity: 0.5;
+  }
+
+  .quote__text {
+    margin: 0;
+    font-family: var(--font-display);
+    font-size: clamp(2rem, 1.2rem + 3.4vw, 4.4rem);
+    line-height: 1.08;
+    letter-spacing: -0.02em;
+    max-inline-size: 20ch;
+  }
+
+  :global(html[lang='ar']) .quote__text {
+    line-height: 1.45;
+    letter-spacing: 0;
+  }
+
+  .spacer {
+    block-size: clamp(1rem, 4vw, 3rem);
+  }
+</style>

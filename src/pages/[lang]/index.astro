@@ -1,10 +1,11 @@
 ---
 import { getCollection } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import ProjectEntry from '../../components/ProjectEntry.astro';
+import ProjectCard from '../../components/ProjectCard.astro';
 import NoteEntry from '../../components/NoteEntry.astro';
 import DirectionalArrow from '../../components/DirectionalArrow.astro';
-import { locales, t, type Locale } from '../../i18n/dictionary';
+import { WAW_PATH, WAW_VIEWBOX } from '../../lib/waw';
+import { formatIndex, locales, resolveTone, t, type Locale } from '../../i18n/dictionary';
 
 export function getStaticPaths() {
   return locales.map((lang) => ({ params: { lang } }));
@@ -12,10 +13,9 @@ export function getStaticPaths() {
 
 const locale = Astro.params.lang as Locale;
 const ui = t(locale);
+const isAr = locale === 'ar';
 
-const allProjects = (await getCollection('projects')).sort(
-  (a, b) => a.data.order - b.data.order
-);
+const allProjects = (await getCollection('projects')).sort((a, b) => a.data.order - b.data.order);
 
 const allNotes = (await getCollection('notes')).sort((a, b) =>
   b.data.date.localeCompare(a.data.date)
@@ -24,85 +24,179 @@ const recentNotes = allNotes.slice(0, 3);
 ---
 
 <BaseLayout locale={locale} title={ui.meta.homeTitle} description={ui.meta.homeDescription}>
-  <div class="container">
-    <!-- Opening Masthead -->
-    <section class="masthead-opening">
-      <div class="masthead-kicker">
-        <span class="meta-label">{ui.home.imprintLabel}</span>
-      </div>
-      <h1 class="masthead-title">
-        {
-          locale === 'ar' ? (
-            <span>واو لاب</span> /* <!-- AR: gözden geçirilecek --> */
-          ) : (
-            <span class="masthead-title-sc">Vaw Lab</span>
-          )
-        }
+  <!-- ============ Hero ============ -->
+  <section class="hero" aria-labelledby="hero-title">
+    <svg class="hero__trace" viewBox={WAW_VIEWBOX} aria-hidden="true">
+      <path d={WAW_PATH} pathLength="1"></path>
+    </svg>
+
+    <div class="container hero__inner">
+      <span class="label label--rule label--accent hero__kicker">{ui.home.kicker}</span>
+
+      <h1 id="hero-title" class="hero__title">
+        <span class="visually-hidden">{ui.home.heroSentence}</span>
+        <span class="hero__line" aria-hidden="true">
+          <span class="hero__line-inner">{ui.home.heroLine1}</span>
+        </span>
+        <span class="hero__line" aria-hidden="true">
+          <span class="hero__line-inner hero__line-inner--2">
+            {
+              isAr ? (
+                <span class="hero__waw-ar">و</span>
+              ) : (
+                <svg class="hero__waw" viewBox={WAW_VIEWBOX}>
+                  <path d={WAW_PATH} />
+                </svg>
+              )
+            }
+            <span>{ui.home.heroLine2}</span>
+          </span>
+        </span>
       </h1>
-      <p class="masthead-lead">{ui.home.leadStatement}</p>
-    </section>
 
-    <!-- Why Vaw Lab (Editorial Rationale) -->
-    <section class="editorial-section" aria-labelledby="why-heading">
-      <div class="editorial-grid">
-        <div class="section-aside">
-          <span class="meta-label">{ui.home.whyLabel}</span>
-          <h2 id="why-heading" class="section-heading">{ui.home.whyTitle}</h2>
-        </div>
-        <div class="editorial-prose">
-          <p>{ui.home.whyBody}</p>
-        </div>
-      </div>
-    </section>
+      <div class="hero__foot">
+        <aside class="definition" aria-label={ui.home.wawWord}>
+          <span class="definition__glyph" lang="ar">و</span>
+          <div>
+            <p class="definition__head">
+              <span class="definition__word">{ui.home.wawWord}</span>
+              <span class="definition__pos">{ui.home.wawPos}</span>
+            </p>
+            <p class="definition__text">{ui.home.wawDefinition}</p>
+          </div>
+        </aside>
 
-    <!-- Selected Catalogue Entries -->
-    <section class="editorial-section" aria-labelledby="catalog-heading">
-      <div class="editorial-grid">
-        <div class="section-aside">
-          <span class="meta-label">{ui.home.selectedProjectsLabel}</span>
-          <h2 id="catalog-heading" class="section-heading">{ui.home.selectedProjectsTitle}</h2>
-          <div class="aside-action">
-            <a href={`/${locale}/projects`} class="editorial-link">
-              <span>{ui.home.viewAllProjects}</span>
+        <div class="hero__lead">
+          <p>{ui.home.leadStatement}</p>
+          <div class="hero__ctas">
+            <a href={`/${locale}/projects`} class="btn">
+              <span>{ui.home.ctaCatalogue}</span>
               <DirectionalArrow variant="forward" />
+            </a>
+            <a href={`/${locale}/about`} class="btn btn--ghost">
+              <span>{ui.home.ctaAbout}</span>
             </a>
           </div>
         </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ Fields ============ -->
+  <section class="section fields" aria-labelledby="fields-title">
+    <div class="container">
+      <div class="section-head" data-reveal>
         <div>
-          {
-            allProjects.map((project) => (
-              <ProjectEntry
-                locale={locale}
-                order={project.data.order}
-                slug={project.data.slug}
-                title={project.data.title[locale]}
-                summary={project.data.summary[locale]}
-                category={project.data.category}
-                status={project.data.status}
-                headingLevel="h3"
-              />
-            ))
-          }
+          <span class="label label--rule">{ui.home.fieldsLabel}</span>
+          <h2 id="fields-title" class="section-title" set:html={ui.home.fieldsTitle} />
+        </div>
+        <p class="section-intro">{ui.home.fieldsIntro}</p>
+      </div>
+
+      <ol class="fields__list">
+        {
+          ui.home.fields.map((field, i) => (
+            <li class="field" data-reveal style={`--reveal-delay: ${i * 120}`}>
+              <span class="field__num num">{formatIndex(i + 1, locale)}</span>
+              <span class="field__ar" lang="ar" dir="rtl">
+                {field.ar}
+              </span>
+              {!isAr && <h3 class="field__name">{field.name}</h3>}
+              <p class="field__text">{field.text}</p>
+            </li>
+          ))
+        }
+      </ol>
+    </div>
+  </section>
+
+  <!-- ============ Catalogue shelf ============ -->
+  <section class="section shelf" aria-labelledby="catalog-title">
+    <div class="container">
+      <div class="section-head" data-reveal>
+        <div>
+          <span class="label label--rule">{ui.home.selectedProjectsLabel}</span>
+          <h2 id="catalog-title" class="section-title" set:html={ui.home.selectedProjectsTitle} />
+        </div>
+        <div class="section-head__aside">
+          <p class="section-intro">{ui.catalog.intro}</p>
+          <a href={`/${locale}/projects`} class="text-link">
+            <span>{ui.home.viewAllProjects}</span>
+            <DirectionalArrow variant="forward" />
+          </a>
         </div>
       </div>
-    </section>
+    </div>
 
-    <!-- Latest Editorial Notes -->
-    <section class="editorial-section" aria-labelledby="notes-heading">
-      <div class="editorial-grid">
-        <div class="section-aside">
-          <span class="meta-label">{ui.home.latestNotesLabel}</span>
-          <h2 id="notes-heading" class="section-heading">{ui.home.latestNotesTitle}</h2>
-          <div class="aside-action">
-            <a href={`/${locale}/notes`} class="editorial-link">
-              <span>{ui.home.viewAllNotes}</span>
-              <DirectionalArrow variant="forward" />
-            </a>
+    <div class="shelf__track-wrap">
+      <div class="container shelf__track">
+        {
+          allProjects.map((project, i) => (
+            <ProjectCard
+              locale={locale}
+              order={project.data.order}
+              slug={project.data.slug}
+              title={project.data.title[locale]}
+              titleAr={project.data.title.ar}
+              summary={project.data.summary[locale]}
+              category={project.data.category}
+              status={project.data.status}
+              tone={resolveTone(project.data.order, project.data.tone)}
+              delay={i * 100}
+            />
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ Method ============ -->
+  <section class="method" aria-labelledby="method-title">
+    <div class="container method__inner">
+      <div class="method__head" data-reveal>
+        <span class="label label--rule">{ui.home.whyLabel}</span>
+        <h2 id="method-title" class="method__title">{ui.home.whyTitle}</h2>
+        <p class="method__body">{ui.home.whyBody}</p>
+      </div>
+
+      <ol class="principles">
+        {
+          ui.home.principles.map((p, i) => (
+            <li class="principle" data-reveal style={`--reveal-delay: ${i * 110}`}>
+              <span class="principle__num" lang="ar">
+                {formatIndex(i + 1, 'ar').slice(1)}
+              </span>
+              <h3 class="principle__title">{p.title}</h3>
+              <p class="principle__text">{p.text}</p>
+            </li>
+          ))
+        }
+      </ol>
+    </div>
+  </section>
+
+  <!-- ============ Notes ============ -->
+  {
+    recentNotes.length > 0 && (
+      <section class="section" aria-labelledby="notes-title">
+        <div class="container">
+          <div class="section-head" data-reveal>
+            <div>
+              <span class="label label--rule">{ui.home.latestNotesLabel}</span>
+              <h2 id="notes-title" class="section-title">
+                {ui.home.latestNotesTitle}
+              </h2>
+            </div>
+            <div class="section-head__aside">
+              <a href={`/${locale}/notes`} class="text-link">
+                <span>{ui.home.viewAllNotes}</span>
+                <DirectionalArrow variant="forward" />
+              </a>
+            </div>
           </div>
-        </div>
-        <div>
-          {
-            recentNotes.map((note) => (
+
+          <div>
+            {recentNotes.map((note) => (
               <NoteEntry
                 locale={locale}
                 slug={note.data.slug}
@@ -111,16 +205,417 @@ const recentNotes = allNotes.slice(0, 3);
                 summary={note.data.summary[locale]}
                 headingLevel="h3"
               />
-            ))
-          }
+            ))}
+          </div>
         </div>
-      </div>
-    </section>
-  </div>
+      </section>
+    )
+  }
 </BaseLayout>
 
 <style>
-  .aside-action {
-    margin-block-start: 0.85rem;
+  /* ---------- Hero ---------- */
+  .hero {
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
+    padding-block: clamp(3rem, 8vw, 7rem) clamp(3.5rem, 8vw, 7rem);
+    border-block-end: 1px solid var(--line);
+  }
+
+  .hero__trace {
+    position: absolute;
+    z-index: -1;
+    inset-block-start: 4%;
+    inset-inline-end: -4%;
+    block-size: 108%;
+    inline-size: auto;
+    fill: none;
+    stroke: var(--vermilion);
+    stroke-width: 0.12;
+    opacity: 0.55;
+    stroke-dasharray: 1;
+    stroke-dashoffset: 0;
+  }
+
+  @media (max-width: 48rem) {
+    .hero__trace {
+      display: none;
+    }
+  }
+
+  .hero__kicker {
+    max-inline-size: 60ch;
+  }
+
+  .hero__title {
+    margin-block: clamp(1.75rem, 4vw, 3rem) clamp(2.5rem, 6vw, 5rem);
+    font-size: clamp(2.45rem, 0.4rem + 7.6vw, 8.25rem);
+    line-height: 0.98;
+    letter-spacing: -0.035em;
+    font-weight: 400;
+  }
+
+  :global(html[lang='ar']) .hero__title {
+    font-size: clamp(2.8rem, 0.6rem + 6.6vw, 7rem);
+    line-height: 1.3;
+    letter-spacing: 0;
+  }
+
+  .hero__line {
+    display: block;
+    overflow: hidden;
+    padding-block-end: 0.08em;
+  }
+
+  .hero__line-inner {
+    display: inline-flex;
+    align-items: center;
+    flex-wrap: wrap;
+    column-gap: 0.18em;
+  }
+
+  .hero__line-inner--2 {
+    font-style: italic;
+  }
+
+  :global(html[lang='ar']) .hero__line-inner--2 {
+    font-style: normal;
+    column-gap: 0;
+  }
+
+  .hero__waw {
+    block-size: 0.95em;
+    inline-size: auto;
+    fill: var(--vermilion);
+    translate: 0 0.04em;
+  }
+
+  .hero__waw-ar {
+    color: var(--vermilion);
+  }
+
+  .hero__foot {
+    display: grid;
+    gap: 2.5rem;
+  }
+
+  @media (min-width: 60rem) {
+    .hero__foot {
+      grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+      column-gap: clamp(3rem, 6vw, 6rem);
+      align-items: start;
+    }
+  }
+
+  .definition {
+    display: flex;
+    gap: 1.25rem;
+    padding: 1.4rem 1.5rem;
+    background: var(--paper-2);
+    border-inline-start: 3px solid var(--vermilion);
+    max-inline-size: 30rem;
+  }
+
+  .definition__glyph {
+    font-family: var(--font-calligraphy);
+    font-weight: 700;
+    font-size: 3.5rem;
+    line-height: 1;
+    color: var(--vermilion);
+    padding-block-start: 0.2rem;
+  }
+
+  .definition__head {
+    display: flex;
+    align-items: baseline;
+    gap: 0.75rem;
+    margin-block-end: 0.35rem;
+  }
+
+  .definition__word {
+    font-family: var(--font-display);
+    font-size: 1.5rem;
+    font-style: italic;
+  }
+
+  :global(html[lang='ar']) .definition__word {
+    font-style: normal;
+  }
+
+  .definition__pos {
+    font-size: 0.8rem;
+    color: var(--ink-3);
+    font-style: italic;
+  }
+
+  :global(html[lang='ar']) .definition__pos {
+    font-size: 1rem;
+    font-style: normal;
+  }
+
+  .definition__text {
+    margin: 0;
+    font-size: 0.95rem;
+    color: var(--ink-2);
+  }
+
+  :global(html[lang='ar']) .definition__text {
+    font-size: 1.15rem;
+  }
+
+  .hero__lead p {
+    font-size: clamp(1.12rem, 1rem + 0.5vw, 1.4rem);
+    line-height: 1.5;
+    max-inline-size: 46ch;
+    margin-block-end: 2rem;
+  }
+
+  :global(html[lang='ar']) .hero__lead p {
+    font-size: clamp(1.35rem, 1.2rem + 0.6vw, 1.65rem);
+    line-height: 1.75;
+  }
+
+  .hero__ctas {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .hero__line-inner {
+      animation: rise 1.1s var(--ease-out) both;
+    }
+
+    .hero__line:nth-child(3) .hero__line-inner {
+      animation-delay: 0.12s;
+    }
+
+    .hero__waw,
+    .hero__waw-ar {
+      animation: waw-in 1.2s var(--ease-out) 0.45s both;
+      transform-origin: 50% 60%;
+    }
+
+    .hero__trace {
+      stroke-dashoffset: 1;
+      animation: trace 3.2s var(--ease-in-out) 0.3s forwards;
+    }
+
+    .hero__kicker,
+    .hero__foot {
+      animation: fade 1s var(--ease-out) 0.55s both;
+    }
+  }
+
+  @keyframes rise {
+    from {
+      transform: translateY(105%);
+    }
+  }
+
+  @keyframes waw-in {
+    from {
+      transform: scale(0.4) rotate(-25deg);
+      opacity: 0;
+    }
+  }
+
+  @keyframes trace {
+    to {
+      stroke-dashoffset: 0;
+    }
+  }
+
+  @keyframes fade {
+    from {
+      opacity: 0;
+      transform: translateY(0.75rem);
+    }
+  }
+
+  /* ---------- Fields ---------- */
+  .fields__list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 0;
+  }
+
+  @media (min-width: 52rem) {
+    .fields__list {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+
+  .field {
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+    padding: 2rem 0;
+    border-block-start: 1px solid var(--ink);
+  }
+
+  @media (min-width: 52rem) {
+    .field {
+      padding-inline-end: 2.5rem;
+    }
+
+    .field + .field {
+      padding-inline-start: 2.5rem;
+      border-inline-start: 1px solid var(--line);
+    }
+  }
+
+  .field__num {
+    font-size: 0.95rem;
+    color: var(--ink-3);
+  }
+
+  .field__ar {
+    font-family: var(--font-display-ar);
+    font-size: clamp(2.1rem, 1.6rem + 1.6vw, 3rem);
+    line-height: 1.5;
+    color: var(--vermilion);
+    margin-block: 0.5rem 0.25rem;
+  }
+
+  .field__name {
+    font-size: 1.5rem;
+    line-height: 1.15;
+  }
+
+  .field__text {
+    color: var(--ink-2);
+    max-inline-size: 34ch;
+    margin: 0;
+  }
+
+  /* ---------- Shelf ---------- */
+  .shelf__track {
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: min(78%, 20rem);
+    gap: 1.25rem;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: var(--gutter);
+    padding-block-end: 1rem;
+    scrollbar-width: thin;
+    scrollbar-color: var(--line-strong) transparent;
+  }
+
+  .shelf__track > :global(*) {
+    scroll-snap-align: start;
+  }
+
+  @media (min-width: 48rem) {
+    .shelf__track {
+      grid-auto-flow: row;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 3rem 2rem;
+      overflow: visible;
+    }
+  }
+
+  @media (min-width: 72rem) {
+    .shelf__track {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 2rem;
+    }
+  }
+
+  /* ---------- Method ---------- */
+  .method {
+    background: var(--malachite);
+    color: var(--paper);
+    padding-block: var(--section-space);
+  }
+
+  .method .label {
+    color: var(--saffron);
+  }
+
+  .method__inner {
+    display: grid;
+    gap: clamp(3rem, 7vw, 5.5rem);
+  }
+
+  .method__head {
+    display: grid;
+    gap: 1.25rem;
+  }
+
+  @media (min-width: 60rem) {
+    .method__head {
+      grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+      column-gap: 4rem;
+      align-items: end;
+    }
+
+    .method__head .label {
+      grid-column: 1 / -1;
+    }
+  }
+
+  .method__title {
+    font-size: clamp(2.3rem, 1.5rem + 3.4vw, 4.6rem);
+    line-height: 1.02;
+  }
+
+  .method__body {
+    margin: 0;
+    color: rgba(243, 238, 228, 0.75);
+    font-size: 1.06rem;
+  }
+
+  .principles {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 2.5rem 2rem;
+  }
+
+  @media (min-width: 40rem) {
+    .principles {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (min-width: 64rem) {
+    .principles {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+  }
+
+  .principle {
+    padding-block-start: 1.5rem;
+    border-block-start: 1px solid rgba(243, 238, 228, 0.2);
+  }
+
+  .principle__num {
+    display: block;
+    font-family: var(--font-display-ar);
+    font-size: 3.5rem;
+    line-height: 1;
+    color: var(--saffron);
+    margin-block-end: 1.5rem;
+  }
+
+  .principle__title {
+    font-size: 1.6rem;
+    margin-block-end: 0.6rem;
+  }
+
+  .principle__text {
+    margin: 0;
+    color: rgba(243, 238, 228, 0.72);
+    font-size: 0.98rem;
+  }
+
+  :global(html[lang='ar']) .principle__text {
+    font-size: 1.2rem;
   }
 </style>

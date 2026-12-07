@@ -1,15 +1,20 @@
 ---
-import '@fontsource-variable/eb-garamond';
-import '@fontsource-variable/source-serif-4/opsz.css';
-import '@fontsource/ibm-plex-mono/400.css';
-import '@fontsource/ibm-plex-mono/500.css';
-import '@fontsource/amiri/arabic-400.css';
-import '@fontsource-variable/noto-naskh-arabic';
+import '@fontsource-variable/newsreader/opsz.css';
+import '@fontsource-variable/newsreader/opsz-italic.css';
+import '@fontsource-variable/schibsted-grotesk';
+import '@fontsource-variable/reem-kufi';
+import '@fontsource-variable/markazi-text';
 import '../styles/global.css';
 
 import Emblem from '../components/Emblem.astro';
 import DirectionalArrow from '../components/DirectionalArrow.astro';
 import { dictionary } from '../i18n/dictionary';
+
+const panels = [
+  { lang: 'en', dir: 'ltr', ui: dictionary.en },
+  { lang: 'tr', dir: 'ltr', ui: dictionary.tr },
+  { lang: 'ar', dir: 'rtl', ui: dictionary.ar },
+] as const;
 ---
 
 <!doctype html>
@@ -17,51 +22,35 @@ import { dictionary } from '../i18n/dictionary';
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#f3eee4" />
     <title>404 — Vaw Lab</title>
     <meta name="robots" content="noindex" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
   </head>
   <body>
-    <header class="nf-header">
-      <div class="container nf-header-inner">
-        <a href="/en" class="nf-brand">
-          <Emblem size="md" />
-        </a>
-        <span class="rubric-num">404</span>
-      </div>
+    <header class="container nf-header">
+      <a href="/en" class="nf-brand"><Emblem size="md" /></a>
     </header>
 
     <main id="main-content" class="container nf-main">
+      <span class="nf-code num">404</span>
       <div class="nf-grid">
-        <section class="nf-panel" lang="en" dir="ltr">
-          <span class="rubric-num">{dictionary.en.notFound.code}</span>
-          <h1 class="nf-title">{dictionary.en.notFound.title}</h1>
-          <p class="nf-body">{dictionary.en.notFound.body}</p>
-          <a href="/en" class="editorial-link">
-            <span>{dictionary.en.notFound.returnHome}</span>
-            <DirectionalArrow variant="forward" />
-          </a>
-        </section>
-
-        <section class="nf-panel" lang="tr" dir="ltr">
-          <span class="rubric-num">{dictionary.tr.notFound.code}</span>
-          <h2 class="nf-title">{dictionary.tr.notFound.title}</h2>
-          <p class="nf-body">{dictionary.tr.notFound.body}</p>
-          <a href="/tr" class="editorial-link">
-            <span>{dictionary.tr.notFound.returnHome}</span>
-            <DirectionalArrow variant="forward" />
-          </a>
-        </section>
-
-        <section class="nf-panel nf-panel--ar" lang="ar" dir="rtl">
-          <span class="rubric-num">{dictionary.ar.notFound.code}</span>
-          <h2 class="nf-title nf-title--ar">{dictionary.ar.notFound.title}</h2>
-          <p class="nf-body nf-body--ar">{dictionary.ar.notFound.body}</p>
-          <a href="/ar" class="editorial-link nf-link--ar">
-            <span>{dictionary.ar.notFound.returnHome}</span>
-            <DirectionalArrow variant="forward" />
-          </a>
-        </section>
+        {
+          panels.map(({ lang, dir, ui }, i) => (
+            <section class="nf-panel" lang={lang} dir={dir}>
+              {i === 0 ? (
+                <h1 class="nf-title">{ui.notFound.title}</h1>
+              ) : (
+                <h2 class="nf-title">{ui.notFound.title}</h2>
+              )}
+              <p class="nf-body">{ui.notFound.body}</p>
+              <a href={`/${lang}`} class="text-link">
+                <span>{ui.notFound.returnHome}</span>
+                <DirectionalArrow variant="forward" />
+              </a>
+            </section>
+          ))
+        }
       </div>
     </main>
   </body>
@@ -69,14 +58,9 @@ import { dictionary } from '../i18n/dictionary';
 
 <style>
   .nf-header {
-    border-block-end: 1px solid var(--color-rule);
-    padding-block: 1.15rem;
-  }
-
-  .nf-header-inner {
     display: flex;
     align-items: center;
-    justify-content: space-between;
+    min-block-size: var(--header-h);
   }
 
   .nf-brand {
@@ -84,53 +68,52 @@ import { dictionary } from '../i18n/dictionary';
   }
 
   .nf-main {
-    padding-block: clamp(2.5rem, 6vw, 5rem);
+    padding-block: clamp(3rem, 8vw, 6rem);
+  }
+
+  .nf-code {
+    display: block;
+    font-size: clamp(6rem, 3rem + 14vw, 14rem);
+    line-height: 0.85;
+    letter-spacing: -0.04em;
+    color: var(--vermilion);
+    margin-block-end: clamp(2.5rem, 5vw, 4rem);
   }
 
   .nf-grid {
     display: grid;
-    grid-template-columns: 1fr;
-    gap: 2.25rem;
+    gap: 2.5rem;
   }
 
   @media (min-width: 56rem) {
     .nf-grid {
       grid-template-columns: repeat(3, minmax(0, 1fr));
-      column-gap: 2.5rem;
     }
   }
 
   .nf-panel {
     padding-block-start: 1.25rem;
-    border-block-start: 1px solid var(--color-rule);
+    border-block-start: 1px solid var(--ink);
+  }
+
+  .nf-panel[lang='ar'] {
+    font-family: var(--font-text-ar);
+    font-size: 1.2rem;
   }
 
   .nf-title {
-    font-size: 1.65rem;
-    line-height: 1.25;
-    margin-block: 0.5rem 0.75rem;
+    font-size: 1.9rem;
+    margin-block-end: 0.75rem;
   }
 
-  .nf-title--ar {
-    font-family: var(--font-heading-ar);
-    line-height: 1.48;
+  .nf-panel[lang='ar'] .nf-title {
+    font-family: var(--font-display-ar);
+    line-height: 1.45;
+    letter-spacing: 0;
   }
 
   .nf-body {
-    color: var(--color-muted);
-    font-size: 0.98rem;
-    margin-block-end: 1.25rem;
-  }
-
-  .nf-body--ar {
-    font-family: var(--font-body-ar);
-    line-height: 1.85;
-  }
-
-  .nf-link--ar {
-    font-family: var(--font-body-ar);
-    font-size: 0.92rem;
-    letter-spacing: 0;
-    text-transform: none;
+    color: var(--ink-2);
+    margin-block-end: 1.5rem;
   }
 </style>

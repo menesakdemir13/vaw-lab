@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import DirectionalArrow from '../../components/DirectionalArrow.astro';
+import Motif from '../../components/Motif.astro';
 import { locales, t, type Locale } from '../../i18n/dictionary';
 
 export function getStaticPaths() {
@@ -17,36 +18,57 @@ const ui = t(locale);
   description={ui.meta.notFoundDescription}
   noindex={true}
 >
-  <div class="container">
-    <section class="not-found-section">
-      <span class="rubric-num">{ui.notFound.code}</span>
-      <h1 class="page-title">{ui.notFound.title}</h1>
-      <p class="page-intro">{ui.notFound.body}</p>
-
-      <div class="not-found-actions">
-        <a href={`/${locale}`} class="editorial-link">
-          <span>{ui.notFound.returnHome}</span>
-          <DirectionalArrow variant="forward" />
-        </a>
-        <a href={`/${locale}/projects`} class="editorial-link">
-          <span>{ui.notFound.browseCatalog}</span>
-          <DirectionalArrow variant="forward" />
-        </a>
-      </div>
-    </section>
-  </div>
+  <section class="container lost">
+    <div class="lost__art" aria-hidden="true"><Motif variant="database" /></div>
+    <span class="lost__code num">{ui.notFound.code}</span>
+    <h1 class="lost__title">{ui.notFound.title}</h1>
+    <p class="page-intro">{ui.notFound.body}</p>
+    <div class="lost__actions">
+      <a href={`/${locale}`} class="btn">
+        <span>{ui.notFound.returnHome}</span>
+        <DirectionalArrow variant="forward" />
+      </a>
+      <a href={`/${locale}/projects`} class="btn btn--ghost">
+        <span>{ui.notFound.browseCatalog}</span>
+      </a>
+    </div>
+  </section>
 </BaseLayout>
 
 <style>
-  .not-found-section {
-    padding-block: clamp(3.5rem, 8vw, 6.5rem);
-    max-inline-size: 42rem;
+  .lost {
+    position: relative;
+    isolation: isolate;
+    padding-block: clamp(4rem, 10vw, 8rem);
   }
 
-  .not-found-actions {
+  .lost__art {
+    position: absolute;
+    z-index: -1;
+    inset-block: 0;
+    inset-inline-end: var(--gutter);
+    inline-size: min(40%, 22rem);
+    color: var(--line-strong);
+  }
+
+  .lost__code {
+    display: block;
+    font-size: clamp(6rem, 3rem + 14vw, 14rem);
+    line-height: 0.85;
+    color: var(--vermilion);
+    letter-spacing: -0.04em;
+  }
+
+  .lost__title {
+    font-size: clamp(2rem, 1.4rem + 2.6vw, 3.6rem);
+    margin-block: 1.5rem 1rem;
+    max-inline-size: 18ch;
+  }
+
+  .lost__actions {
     display: flex;
     flex-wrap: wrap;
-    gap: 1.5rem;
-    margin-block-start: 2rem;
+    gap: 0.75rem;
+    margin-block-start: 2.5rem;
   }
 </style>

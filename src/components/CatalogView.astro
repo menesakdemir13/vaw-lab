@@ -2,7 +2,7 @@
 import { getCollection } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import ProjectEntry from './ProjectEntry.astro';
-import { t, type Locale, type ProjectCategory } from '../i18n/dictionary';
+import { resolveTone, t, type Locale, type ProjectCategory } from '../i18n/dictionary';
 
 interface Props {
   locale: Locale;
@@ -12,15 +12,15 @@ interface Props {
 const { locale, activeCategory } = Astro.props;
 const ui = t(locale);
 
-const allProjects = (await getCollection('projects')).sort(
-  (a, b) => a.data.order - b.data.order
-);
+const allProjects = (await getCollection('projects')).sort((a, b) => a.data.order - b.data.order);
 
 const filteredProjects = activeCategory
   ? allProjects.filter((p) => p.data.category === activeCategory)
   : allProjects;
 
 const categories: ProjectCategory[] = ['database', 'tool', 'education'];
+const countFor = (cat?: ProjectCategory) =>
+  cat ? allProjects.filter((p) => p.data.category === cat).length : allProjects.length;
 
 const pageTitle = activeCategory
   ? `${ui.catalog.categories[activeCategory]} — ${ui.meta.projectsTitle}`
@@ -29,21 +29,22 @@ const pageTitle = activeCategory
 
 <BaseLayout locale={locale} title={pageTitle} description={ui.meta.projectsDescription}>
   <div class="container">
-    <header class="page-header">
-      <span class="meta-label">{ui.catalog.label}</span>
-      <h1 class="page-title">{ui.catalog.title}</h1>
+    <header class="page-head">
+      <span class="label label--rule label--accent">{ui.catalog.label}</span>
+      <h1 class="page-title" set:html={ui.catalog.title} />
       <p class="page-intro">{ui.catalog.intro}</p>
     </header>
 
-    <nav class="filter-bar" aria-label={ui.a11y.categoryFilter}>
-      <ul class="filter-list">
+    <nav class="filters" aria-label={ui.a11y.categoryFilter}>
+      <ul>
         <li>
           <a
             href={`/${locale}/projects`}
-            class="filter-link"
+            class="filter"
             aria-current={!activeCategory ? 'page' : undefined}
           >
             {ui.catalog.filterAll}
+            <sup class="num">{countFor()}</sup>
           </a>
         </li>
         {
@@ -51,19 +52,20 @@ const pageTitle = activeCategory
             <li>
               <a
                 href={`/${locale}/projects/category/${cat}`}
-                class="filter-link"
+                class="filter"
                 aria-current={activeCategory === cat ? 'page' : undefined}
               >
                 {ui.catalog.categories[cat]}
+                <sup class="num">{countFor(cat)}</sup>
               </a>
             </li>
           ))
         }
       </ul>
-      <span class="meta-label">{ui.catalog.entriesCount(filteredProjects.length)}</span>
+      <span class="label">{ui.catalog.entriesCount(filteredProjects.length)}</span>
     </nav>
 
-    <section class="catalog-list-section" aria-live="polite">
+    <section class="catalog-list">
       {
         filteredProjects.length > 0 ? (
           filteredProjects.map((project) => (
@@ -72,28 +74,95 @@ const pageTitle = activeCategory
               order={project.data.order}
               slug={project.data.slug}
               title={project.data.title[locale]}
+              titleAr={project.data.title.ar}
               summary={project.data.summary[locale]}
               category={project.data.category}
               status={project.data.status}
+              tone={resolveTone(project.data.order, project.data.tone)}
               headingLevel="h2"
             />
           ))
         ) : (
-          <p class="empty-notice">{ui.catalog.emptyCategory}</p>
+          <p class="empty">{ui.catalog.emptyCategory}</p>
         )
       }
     </section>
   </div>
+  <div class="spacer"></div>
 </BaseLayout>
 
 <style>
-  .catalog-list-section :global(.catalog-entry:first-child) {
-    border-block-start: 0;
+  .filters {
+    position: sticky;
+    inset-block-start: var(--header-h);
+    z-index: 10;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding-block: 1rem;
+    background: var(--paper);
+    border-block-end: 1px solid var(--ink);
   }
 
-  .empty-notice {
-    padding-block: 2.5rem;
-    color: var(--color-muted);
-    border-block-end: 1px solid var(--color-rule);
+  .filters ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .filter {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    padding: 0.5rem 1rem;
+    border: 1px solid var(--line-strong);
+    border-radius: 999px;
+    font-size: 0.92rem;
+    font-weight: 500;
+    text-decoration: none;
+    color: var(--ink-2);
+    transition: all 0.2s ease;
+  }
+
+  :global(html[lang='ar']) .filter {
+    font-size: 1.1rem;
+    padding-block: 0.3rem;
+  }
+
+  .filter sup {
+    font-size: 0.7rem;
+    color: var(--ink-3);
+    translate: 0 -0.1em;
+  }
+
+  .filter:hover {
+    border-color: var(--ink);
+    color: var(--ink);
+  }
+
+  .filter[aria-current='page'] {
+    background: var(--ink);
+    border-color: var(--ink);
+    color: var(--paper);
+  }
+
+  .filter[aria-current='page'] sup {
+    color: var(--saffron);
+  }
+
+  .empty {
+    padding-block: 4rem;
+    color: var(--ink-3);
+    font-family: var(--font-display);
+    font-size: 1.5rem;
+  }
+
+  .spacer {
+    block-size: var(--section-space);
   }
 </style>

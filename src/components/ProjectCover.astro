@@ -1,0 +1,235 @@
+---
+/**
+ * A project rendered as a printed cover: tone colour, the Arabic title set
+ * in ruqʿa calligraphy, and a thin geometric construction behind it.
+ */
+import Motif from './Motif.astro';
+import {
+  formatIndex,
+  t,
+  type Locale,
+  type ProjectCategory,
+  type ProjectTone,
+} from '../i18n/dictionary';
+
+interface Props {
+  locale: Locale;
+  order: number;
+  slug: string;
+  titleAr: string;
+  titleLatin: string;
+  category: ProjectCategory;
+  tone: ProjectTone;
+  size?: 'sm' | 'md' | 'lg';
+  transition?: boolean;
+}
+
+const {
+  locale,
+  order,
+  slug,
+  titleAr,
+  titleLatin,
+  category,
+  tone,
+  size = 'md',
+  transition = true,
+} = Astro.props;
+
+const ui = t(locale);
+// Strip the harakat for the calligraphic display so the ruqʿa letterforms stay clean.
+const calligraphy = titleAr.replace(/[ً-ْٰ]/g, '');
+// Scale the calligraphy to the length of the title so long titles still fit the cover.
+const lengthClass =
+  calligraphy.length <= 10 ? 'is-short' : calligraphy.length <= 22 ? 'is-medium' : 'is-long';
+---
+
+<div
+  class:list={['cover', `cover--${tone}`, `cover--${size}`]}
+  style={transition ? `view-transition-name: cover-${slug}` : undefined}
+>
+  <Motif variant={category} class="cover__motif" />
+
+  {
+    size !== 'sm' && (
+      <div class="cover__top">
+        <span class="cover__imprint" lang="en" dir="ltr">Vaw Lab</span>
+        <span class="cover__index num">{formatIndex(order, locale)}</span>
+      </div>
+    )
+  }
+
+  <div class:list={['cover__title', lengthClass]} lang="ar" dir="rtl" aria-hidden={locale === 'ar' ? 'true' : undefined}>
+    {calligraphy}
+  </div>
+
+  {
+    size !== 'sm' && (
+      <div class="cover__bottom">
+        {locale !== 'ar' && <span class="cover__latin">{titleLatin}</span>}
+        <span class="cover__cat">{ui.catalog.categories[category]}</span>
+      </div>
+    )
+  }
+</div>
+
+<style>
+  .cover {
+    --cover-bg: var(--malachite);
+    --cover-fg: var(--paper);
+    --cover-line: rgba(243, 238, 228, 0.28);
+    position: relative;
+    display: grid;
+    grid-template-rows: auto 1fr auto;
+    aspect-ratio: 4 / 5;
+    padding: clamp(1rem, 2vw, 1.5rem);
+    background-color: var(--cover-bg);
+    color: var(--cover-fg);
+    overflow: hidden;
+    isolation: isolate;
+    container-type: inline-size;
+    box-shadow:
+      inset 0 0 0 1px rgba(0, 0, 0, 0.06),
+      0 1px 0 rgba(22, 21, 18, 0.04);
+  }
+
+  /* Paper grain */
+  .cover::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    opacity: 0.22;
+    mix-blend-mode: multiply;
+  }
+
+  .cover--vermilion {
+    --cover-bg: var(--vermilion);
+  }
+
+  .cover--lapis {
+    --cover-bg: var(--lapis);
+  }
+
+  .cover--saffron {
+    --cover-bg: var(--saffron);
+    --cover-fg: var(--ink);
+    --cover-line: rgba(22, 21, 18, 0.3);
+  }
+
+  .cover--sand {
+    --cover-bg: var(--sand);
+    --cover-fg: var(--ink);
+    --cover-line: rgba(22, 21, 18, 0.3);
+  }
+
+  :global(.cover__motif) {
+    position: absolute;
+    inset: -4% -4%;
+    inline-size: 108% !important;
+    block-size: 108% !important;
+    z-index: -1;
+    color: var(--cover-line);
+    transition: transform 1.2s var(--ease-out);
+  }
+
+  .cover__top,
+  .cover__bottom {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 1rem;
+    font-family: var(--font-text-latin);
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+  }
+
+  :global(html[lang='ar']) .cover__top,
+  :global(html[lang='ar']) .cover__bottom {
+    font-family: var(--font-text-ar);
+    font-size: 0.95rem;
+    letter-spacing: 0;
+  }
+
+  .cover__index {
+    font-size: 1.5rem;
+    letter-spacing: 0;
+    font-weight: 400;
+    line-height: 1;
+  }
+
+  .cover__bottom {
+    align-items: end;
+    border-block-start: 1px solid var(--cover-line);
+    padding-block-start: 0.75rem;
+  }
+
+  .cover__latin {
+    font-family: var(--font-display-latin);
+    font-size: 1.05rem;
+    font-style: italic;
+    font-weight: 400;
+    letter-spacing: 0;
+    text-transform: none;
+    line-height: 1.15;
+  }
+
+  .cover__cat {
+    opacity: 0.8;
+    white-space: nowrap;
+  }
+
+  .cover__title {
+    position: relative;
+    z-index: 2;
+    align-self: center;
+    justify-self: center;
+    text-align: center;
+    font-family: var(--font-calligraphy);
+    font-weight: 700;
+    font-size: 17cqi;
+    line-height: 1.45;
+    padding-inline: 0.25rem;
+    text-wrap: balance;
+  }
+
+  .cover__title.is-medium {
+    font-size: 14cqi;
+  }
+
+  .cover__title.is-long {
+    font-size: 11cqi;
+    line-height: 1.4;
+  }
+
+  .cover--sm {
+    grid-template-rows: 1fr;
+    padding: 0.5rem;
+  }
+
+  .cover--sm .cover__title {
+    font-size: 22cqi;
+    line-height: 1.35;
+  }
+
+  .cover--sm .cover__title.is-medium {
+    font-size: 17cqi;
+  }
+
+  .cover--sm .cover__title.is-long {
+    font-size: 13cqi;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    :global(a:hover) .cover :global(.cover__motif),
+    :global(a:focus-visible) .cover :global(.cover__motif) {
+      transform: scale(1.06) rotate(-2deg);
+    }
+  }
+</style>

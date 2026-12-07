@@ -19,12 +19,9 @@ const { note } = Astro.props;
 const ui = t(locale);
 
 const translationEntry =
-  locale !== 'en'
-    ? await getEntry('noteTranslations', `${note.data.slug}.${locale}`)
-    : undefined;
+  locale !== 'en' ? await getEntry('noteTranslations', `${note.data.slug}.${locale}`) : undefined;
 
-const rendered = await render(translationEntry ?? note);
-const { Content } = rendered;
+const { Content } = await render(translationEntry ?? note);
 const isFallbackEnglish = locale !== 'en' && !translationEntry;
 
 const pageTitle = `${note.data.title[locale]} — ${ui.siteName}`;
@@ -32,79 +29,74 @@ const pageDescription = note.data.summary[locale];
 ---
 
 <BaseLayout locale={locale} title={pageTitle} description={pageDescription}>
-  <div class="container">
-    <article class="note-article">
-      <div class="note-back">
-        <a href={`/${locale}/notes`} class="editorial-link">
-          <DirectionalArrow variant="back" />
-          <span>{ui.notes.backToNotes}</span>
-        </a>
-      </div>
+  <article class="container container--narrow article">
+    <a href={`/${locale}/notes`} class="text-link">
+      <DirectionalArrow variant="back" />
+      <span>{ui.notes.backToNotes}</span>
+    </a>
 
-      <header class="note-header">
-        <p class="note-meta">
-          <span class="meta-label">{ui.notes.publishedOn}:</span>{' '}
-          <time class="rubric-num" datetime={note.data.date}>
-            {formatFullDate(note.data.date, locale)}
-          </time>
-        </p>
-        <h1 class="note-detail-title">{note.data.title[locale]}</h1>
-        <p class="note-detail-lead">{note.data.summary[locale]}</p>
-      </header>
+    <header class="article__head">
+      <time class="label label--accent label--rule" datetime={note.data.date}>
+        {formatFullDate(note.data.date, locale)}
+      </time>
+      <h1 class="article__title">{note.data.title[locale]}</h1>
+      <p class="article__lead">{note.data.summary[locale]}</p>
+    </header>
 
-      <hr class="hairline note-divider" />
-
-      <div
-        class="editorial-prose"
-        lang={isFallbackEnglish ? 'en' : undefined}
-        dir={isFallbackEnglish ? 'ltr' : undefined}
-      >
-        <Content />
-      </div>
-    </article>
-  </div>
+    <div
+      class="prose article__body"
+      lang={isFallbackEnglish ? 'en' : undefined}
+      dir={isFallbackEnglish ? 'ltr' : undefined}
+    >
+      <Content />
+    </div>
+  </article>
 </BaseLayout>
 
 <style>
-  .note-article {
-    padding-block: clamp(2rem, 4.5vw, 3.5rem) 1rem;
+  .article {
+    padding-block: clamp(1.5rem, 3vw, 2.5rem) var(--section-space);
   }
 
-  .note-back {
-    margin-block-end: 2rem;
+  .article__head {
+    padding-block: clamp(2.5rem, 6vw, 4.5rem) clamp(2rem, 4vw, 3rem);
+    margin-block-end: clamp(2rem, 4vw, 3rem);
+    border-block-end: 1px solid var(--line);
   }
 
-  .note-header {
-    max-inline-size: 46rem;
+  .article__title {
+    font-size: clamp(2.5rem, 1.6rem + 3.8vw, 5rem);
+    line-height: 1;
+    letter-spacing: -0.03em;
+    margin-block: 1.25rem 1.5rem;
   }
 
-  .note-meta {
-    margin-block-end: 0.65rem;
+  :global(html[lang='ar']) .article__title {
+    line-height: 1.35;
+    letter-spacing: 0;
   }
 
-  .note-detail-title {
-    font-size: clamp(2rem, 1.65rem + 1.8vw, 3.2rem);
-    line-height: 1.15;
-    margin-block-end: 1rem;
-  }
-
-  :global(html[lang='ar']) .note-detail-title {
-    line-height: 1.45;
-  }
-
-  .note-detail-lead {
-    font-family: var(--font-heading);
-    font-size: clamp(1.18rem, 1.08rem + 0.45vw, 1.45rem);
-    line-height: 1.5;
-    color: var(--color-muted);
+  .article__lead {
     margin: 0;
+    font-family: var(--font-display);
+    font-size: clamp(1.25rem, 1.1rem + 0.6vw, 1.6rem);
+    line-height: 1.4;
+    color: var(--ink-2);
   }
 
-  :global(html[lang='ar']) .note-detail-lead {
-    line-height: 1.78;
+  :global(html[lang='ar']) .article__lead {
+    font-family: var(--font-text-ar);
+    line-height: 1.75;
   }
 
-  .note-divider {
-    margin-block: 2rem 2.25rem;
+  /* Drop cap on the opening paragraph (Latin scripts only) */
+  :global(html:not([lang='ar'])) .article__body > :global(p:first-child::first-letter) {
+    float: inline-start;
+    font-family: var(--font-display-latin);
+    font-size: 4.4em;
+    line-height: 0.82;
+    padding-inline-end: 0.1em;
+    padding-block-start: 0.08em;
+    color: var(--vermilion);
   }
 </style>

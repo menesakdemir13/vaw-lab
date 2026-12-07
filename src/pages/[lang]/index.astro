@@ -4,7 +4,6 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import ProjectCard from '../../components/ProjectCard.astro';
 import NoteEntry from '../../components/NoteEntry.astro';
 import DirectionalArrow from '../../components/DirectionalArrow.astro';
-import { WAW_PATH, WAW_VIEWBOX } from '../../lib/waw';
 import { formatIndex, locales, resolveTone, t, type Locale } from '../../i18n/dictionary';
 
 export function getStaticPaths() {
@@ -26,10 +25,6 @@ const recentNotes = allNotes.slice(0, 3);
 <BaseLayout locale={locale} title={ui.meta.homeTitle} description={ui.meta.homeDescription}>
   <!-- ============ Hero ============ -->
   <section class="hero" aria-labelledby="hero-title">
-    <svg class="hero__trace" viewBox={WAW_VIEWBOX} aria-hidden="true">
-      <path d={WAW_PATH} pathLength="1"></path>
-    </svg>
-
     <div class="container hero__inner">
       <span class="label label--rule label--accent hero__kicker">{ui.home.kicker}</span>
 
@@ -39,33 +34,11 @@ const recentNotes = allNotes.slice(0, 3);
           <span class="hero__line-inner">{ui.home.heroLine1}</span>
         </span>
         <span class="hero__line" aria-hidden="true">
-          <span class="hero__line-inner hero__line-inner--2">
-            {
-              isAr ? (
-                <span class="hero__waw-ar">و</span>
-              ) : (
-                <svg class="hero__waw" viewBox={WAW_VIEWBOX}>
-                  <path d={WAW_PATH} />
-                </svg>
-              )
-            }
-            <span>{ui.home.heroLine2}</span>
-          </span>
+          <span class="hero__line-inner hero__line-inner--2">{ui.home.heroLine2}</span>
         </span>
       </h1>
 
       <div class="hero__foot">
-        <aside class="definition" aria-label={ui.home.wawWord}>
-          <span class="definition__glyph" lang="ar">و</span>
-          <div>
-            <p class="definition__head">
-              <span class="definition__word">{ui.home.wawWord}</span>
-              <span class="definition__pos">{ui.home.wawPos}</span>
-            </p>
-            <p class="definition__text">{ui.home.wawDefinition}</p>
-          </div>
-        </aside>
-
         <div class="hero__lead">
           <p>{ui.home.leadStatement}</p>
           <div class="hero__ctas">
@@ -223,26 +196,7 @@ const recentNotes = allNotes.slice(0, 3);
     border-block-end: 1px solid var(--line);
   }
 
-  .hero__trace {
-    position: absolute;
-    z-index: -1;
-    inset-block-start: 4%;
-    inset-inline-end: -4%;
-    block-size: 108%;
-    inline-size: auto;
-    fill: none;
-    stroke: var(--vermilion);
-    stroke-width: 0.12;
-    opacity: 0.55;
-    stroke-dasharray: 1;
-    stroke-dashoffset: 0;
-  }
 
-  @media (max-width: 48rem) {
-    .hero__trace {
-      display: none;
-    }
-  }
 
   .hero__kicker {
     max-inline-size: 60ch;
@@ -284,16 +238,7 @@ const recentNotes = allNotes.slice(0, 3);
     column-gap: 0;
   }
 
-  .hero__waw {
-    block-size: 0.95em;
-    inline-size: auto;
-    fill: var(--vermilion);
-    translate: 0 0.04em;
-  }
 
-  .hero__waw-ar {
-    color: var(--vermilion);
-  }
 
   .hero__foot {
     display: grid;
@@ -308,60 +253,19 @@ const recentNotes = allNotes.slice(0, 3);
     }
   }
 
-  .definition {
-    display: flex;
-    gap: 1.25rem;
-    padding: 1.4rem 1.5rem;
-    background: var(--paper-2);
-    border-inline-start: 3px solid var(--vermilion);
-    max-inline-size: 30rem;
-  }
 
-  .definition__glyph {
-    font-family: var(--font-calligraphy);
-    font-weight: 700;
-    font-size: 3.5rem;
-    line-height: 1;
-    color: var(--vermilion);
-    padding-block-start: 0.2rem;
-  }
 
-  .definition__head {
-    display: flex;
-    align-items: baseline;
-    gap: 0.75rem;
-    margin-block-end: 0.35rem;
-  }
 
-  .definition__word {
-    font-family: var(--font-display);
-    font-size: 1.5rem;
-    font-style: italic;
-  }
 
-  :global(html[lang='ar']) .definition__word {
-    font-style: normal;
-  }
 
-  .definition__pos {
-    font-size: 0.8rem;
-    color: var(--ink-3);
-    font-style: italic;
-  }
 
-  :global(html[lang='ar']) .definition__pos {
-    font-size: 1rem;
-    font-style: normal;
-  }
 
-  .definition__text {
-    margin: 0;
-    font-size: 0.95rem;
-    color: var(--ink-2);
-  }
 
-  :global(html[lang='ar']) .definition__text {
-    font-size: 1.15rem;
+
+  @media (min-width: 60rem) {
+    .hero__lead {
+      grid-column: 2;
+    }
   }
 
   .hero__lead p {
@@ -391,16 +295,7 @@ const recentNotes = allNotes.slice(0, 3);
       animation-delay: 0.12s;
     }
 
-    .hero__waw,
-    .hero__waw-ar {
-      animation: waw-in 1.2s var(--ease-out) 0.45s both;
-      transform-origin: 50% 60%;
-    }
 
-    .hero__trace {
-      stroke-dashoffset: 1;
-      animation: trace 3.2s var(--ease-in-out) 0.3s forwards;
-    }
 
     .hero__kicker,
     .hero__foot {
@@ -414,18 +309,6 @@ const recentNotes = allNotes.slice(0, 3);
     }
   }
 
-  @keyframes waw-in {
-    from {
-      transform: scale(0.4) rotate(-25deg);
-      opacity: 0;
-    }
-  }
-
-  @keyframes trace {
-    to {
-      stroke-dashoffset: 0;
-    }
-  }
 
   @keyframes fade {
     from {

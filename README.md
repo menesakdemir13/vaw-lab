@@ -142,7 +142,7 @@ Projelerde olduğu gibi, notun uzun Markdown gövdesini Türkçeleştirmek ve Ar
 
 ## (d) Tasarım: Renkler, Fontlar, Amblem
 
-**Konsept:** Arapçada *vâv* (و) harfi tek başına "ve" anlamına gelir: bir şeyi ötekine bağlar. Tasarım bu fikir üzerine kuruludur: *Klasik kaynaklar **و** dijital araçlar.* Her proje, Arapça başlığı rik'a hattıyla yazılmış ve arkasında kategorisine özgü ince bir geometrik çizim bulunan bir **kitap kapağı** olarak sunulur:
+**Konsept:** Klasik kaynaklar ve dijital araçlar. Her proje, Arapça başlığı rik'a hattıyla yazılmış ve arkasında kategorisine özgü ince bir geometrik çizim bulunan bir **kitap kapağı** olarak sunulur:
 - Veri tabanı: sekiz köşeli yıldız (hatem) örgüsü
 - Araç: usturlap kadranı
 - Eğitim: iç içe sivri kemerler
@@ -165,12 +165,11 @@ Projelerde olduğu gibi, notun uzun Markdown gövdesini Türkçeleştirmek ve Ar
 3. **Logo ve görseller:**
    - Resmî logo (simge + "VAW LAB" yazısı) vektör olarak `src/lib/logo.ts` içindedir; sitede `src/components/Emblem.astro` bileşeniyle header, footer ve 404 sayfasında kullanılır. Logo rengi: `--logo-ink: #101e3a`.
    - İndirilebilir logo dosyaları: `public/logo.svg` (tam logo) ve `public/logo-mark.svg` (yalnızca simge).
-   - Ana sayfa başlığındaki ve alt bilgideki dekoratif vâv (و) çizimi: `src/lib/waw.ts`
    - Proje kapağı: `src/components/ProjectCover.astro` · Geometrik çizimler: `src/components/Motif.astro`
    - Sekme ikonu: `public/favicon.svg` ve `public/apple-touch-icon.png`
    - Sosyal medya paylaşım görseli (`1200x630`): `public/og-image.png`
 
-4. **Hareket:** Kaydırınca beliren öğeler (`data-reveal`), ana sayfa girişindeki vâv çizim animasyonu ve sayfa geçişleri (View Transitions) yalnızca CSS ve birkaç satır JavaScript ile yapılır. İşletim sisteminde "hareketi azalt" ayarı açık olan kullanıcılar için animasyonlar kapatılır.
+4. **Hareket:** Kaydırınca beliren öğeler (`data-reveal`), ana sayfa başlığının giriş animasyonu ve sayfa geçişleri (View Transitions) yalnızca CSS ve birkaç satır JavaScript ile yapılır. İşletim sisteminde "hareketi azalt" ayarı açık olan kullanıcılar için animasyonlar kapatılır.
 
 ---
 

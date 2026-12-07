@@ -25,6 +25,7 @@
   --sand: #dccaa6;
 
   --accent: var(--vermilion);
+  --logo-ink: #101e3a;
 
   /* Type families */
   --font-display-latin: 'Newsreader Variable', 'Newsreader', Georgia, 'Times New Roman', serif;

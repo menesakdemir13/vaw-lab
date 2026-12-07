@@ -1,9 +1,17 @@
 ---
 /**
- * Vaw Lab mark: the Arabic letter wāw (و) drawn as a single path,
- * optionally followed by the "Vaw Lab" wordmark.
+ * Vaw Lab logo: the official mark, optionally with the "VAW LAB" wordmark.
+ * Paths live in src/lib/logo.ts; colour follows `tone`.
  */
-import { WAW_PATH, WAW_VIEWBOX } from '../lib/waw';
+import {
+  LOCKUP_VIEWBOX,
+  MARK_PATH,
+  MARK_TRANSFORM,
+  MARK_VIEWBOX,
+  WORD_OFFSET,
+  WORD_PATH,
+  WORD_TRANSFORM,
+} from '../lib/logo';
 
 interface Props {
   showWordmark?: boolean;
@@ -15,69 +23,48 @@ interface Props {
 const { showWordmark = true, size = 'md', label = 'Vaw Lab', tone = 'default' } = Astro.props;
 ---
 
-<span class:list={['emblem', `emblem--${size}`, `emblem--${tone}`]}>
-  <svg
-    class="emblem__mark"
-    xmlns="http://www.w3.org/2000/svg"
-    viewBox={WAW_VIEWBOX}
-    role={showWordmark ? undefined : 'img'}
-    aria-label={showWordmark ? undefined : label}
-    aria-hidden={showWordmark ? 'true' : undefined}
-  >
-    <path fill="currentColor" d={WAW_PATH}></path>
-  </svg>
+<svg
+  class:list={['logo', `logo--${size}`, `logo--${tone}`, { 'logo--mark': !showWordmark }]}
+  xmlns="http://www.w3.org/2000/svg"
+  viewBox={showWordmark ? LOCKUP_VIEWBOX : MARK_VIEWBOX}
+  role="img"
+  aria-label={label}
+>
+  <g transform={MARK_TRANSFORM}>
+    <path d={MARK_PATH}></path>
+  </g>
   {
     showWordmark && (
-      <span class="emblem__word" lang="en" dir="ltr">
-        Vaw<i>Lab</i>
-      </span>
+      <g transform={WORD_OFFSET}>
+        <g transform={WORD_TRANSFORM}>
+          <path d={WORD_PATH} />
+        </g>
+      </g>
     )
   }
-</span>
+</svg>
 
 <style>
-  .emblem {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.5rem;
-    line-height: 1;
-    color: var(--ink);
-  }
-
-  .emblem--light {
-    color: var(--paper);
-  }
-
-  .emblem__mark {
-    color: var(--vermilion);
-    flex-shrink: 0;
-    block-size: 1.9em;
+  .logo {
+    display: block;
     inline-size: auto;
-    transition: transform 0.6s var(--ease-out);
+    fill: var(--logo-ink);
+    overflow: visible;
   }
 
-  .emblem__word {
-    font-family: var(--font-display-latin);
-    font-weight: 500;
-    letter-spacing: -0.01em;
-    display: inline-flex;
-    gap: 0.22em;
+  .logo--light {
+    fill: var(--paper);
   }
 
-  .emblem__word i {
-    font-style: italic;
-    font-weight: 400;
+  .logo--sm {
+    block-size: 2rem;
   }
 
-  .emblem--sm {
-    font-size: 1.15rem;
+  .logo--md {
+    block-size: 2.85rem;
   }
 
-  .emblem--md {
-    font-size: 1.4rem;
-  }
-
-  .emblem--lg {
-    font-size: 2rem;
+  .logo--lg {
+    block-size: 3.25rem;
   }
 </style>

@@ -162,9 +162,11 @@ Projelerde olduğu gibi, notun uzun Markdown gövdesini Türkçeleştirmek ve Ar
    - Latin başlıklar: **Newsreader** · Latin metin ve arayüz: **Schibsted Grotesk**
    - Arapça başlıklar: **Reem Kufi** · Arapça metin: **Markazi Text** · Kapak hattı: **Aref Ruqaa**
 
-3. **Amblem ve görseller:**
-   - Vâv harfinin SVG çizimi: `src/lib/waw.ts` (logo, ana sayfa başlığı ve alt bilgideki büyük çizim aynı yolu kullanır)
-   - Logo bileşeni: `src/components/Emblem.astro` · Proje kapağı: `src/components/ProjectCover.astro` · Geometrik çizimler: `src/components/Motif.astro`
+3. **Logo ve görseller:**
+   - Resmî logo (simge + "VAW LAB" yazısı) vektör olarak `src/lib/logo.ts` içindedir; sitede `src/components/Emblem.astro` bileşeniyle header, footer ve 404 sayfasında kullanılır. Logo rengi: `--logo-ink: #101e3a`.
+   - İndirilebilir logo dosyaları: `public/logo.svg` (tam logo) ve `public/logo-mark.svg` (yalnızca simge).
+   - Ana sayfa başlığındaki ve alt bilgideki dekoratif vâv (و) çizimi: `src/lib/waw.ts`
+   - Proje kapağı: `src/components/ProjectCover.astro` · Geometrik çizimler: `src/components/Motif.astro`
    - Sekme ikonu: `public/favicon.svg` ve `public/apple-touch-icon.png`
    - Sosyal medya paylaşım görseli (`1200x630`): `public/og-image.png`
 

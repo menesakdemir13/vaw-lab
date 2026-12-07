@@ -108,7 +108,7 @@ export const dictionary = {
       openMenu: 'Menu',
       closeMenu: 'Close',
       categoryFilter: 'Filter catalogue by category',
-      emblemAlt: 'Vaw Lab emblem — Arabic letter Waw',
+      emblemAlt: 'Vaw Lab logo',
       backToTop: 'Back to top',
     },
     nav: {
@@ -296,7 +296,7 @@ export const dictionary = {
       openMenu: 'Menü',
       closeMenu: 'Kapat',
       categoryFilter: 'Kataloğu kategoriye göre süz',
-      emblemAlt: 'Vaw Lab amblemi — Arapça Vav harfi',
+      emblemAlt: 'Vaw Lab logosu',
       backToTop: 'Başa dön',
     },
     nav: {
@@ -484,7 +484,7 @@ export const dictionary = {
       openMenu: 'القائمة', /* <!-- AR: gözden geçirilecek --> */
       closeMenu: 'إغلاق', /* <!-- AR: gözden geçirilecek --> */
       categoryFilter: 'تصفية الفهرس حسب التصنيف', /* <!-- AR: gözden geçirilecek --> */
-      emblemAlt: 'شعار واو لاب — حرف الواو العربي', /* <!-- AR: gözden geçirilecek --> */
+      emblemAlt: 'شعار واو لاب', /* <!-- AR: gözden geçirilecek --> */
       backToTop: 'العودة إلى الأعلى', /* <!-- AR: gözden geçirilecek --> */
     },
     nav: {

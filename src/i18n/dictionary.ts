@@ -135,6 +135,8 @@ export const dictionary = {
         'Vaw Lab is an independent imprint building research databases, calculation tools and structured learning applications for Islamic economics, fiqh al-muamalat and Arabic. Each work connects a classical body of knowledge to the people who need to use it today.',
       ctaCatalogue: 'Browse the catalogue',
       ctaAbout: 'About the imprint',
+      featuredLabel: 'Featured work',
+      featuredCta: 'View the work',
       fieldsLabel: 'Fields',
       fieldsTitle: 'Three fields, <em>one</em> method.',
       fieldsIntro:
@@ -319,6 +321,8 @@ export const dictionary = {
         'Vaw Lab; İslam iktisadı, muamelât fıkhı ve Arapça alanlarında araştırma veri tabanları, hesaplama araçları ve yapılandırılmış öğretim uygulamaları üreten bağımsız bir çatı kuruluştur. Her çalışma, klasik bir ilim birikimini bugün ona ihtiyaç duyanlarla buluşturur.',
       ctaCatalogue: 'Kataloğa göz at',
       ctaAbout: 'Vaw Lab hakkında',
+      featuredLabel: 'Öne çıkan eser',
+      featuredCta: 'Eseri incele',
       fieldsLabel: 'Alanlar',
       fieldsTitle: 'Üç alan, <em>tek</em> usûl.',
       fieldsIntro:
@@ -503,6 +507,8 @@ export const dictionary = {
         'واو لاب مؤسسةٌ مستقلة تُعنى ببناء قواعد البيانات العلمية، وأدوات الحساب الشرعي، والبرامج التعليمية في الاقتصاد الإسلامي وفقه المعاملات وتعليم العربية؛ يصل كلُّ عملٍ منها تراثاً علمياً أصيلاً بمن يحتاج إليه اليوم.', /* <!-- AR: gözden geçirilecek --> */
       ctaCatalogue: 'تصفّح الفهرس', /* <!-- AR: gözden geçirilecek --> */
       ctaAbout: 'عن المؤسسة', /* <!-- AR: gözden geçirilecek --> */
+      featuredLabel: 'عمل مختار', /* <!-- AR: gözden geçirilecek --> */
+      featuredCta: 'عرض العمل', /* <!-- AR: gözden geçirilecek --> */
       fieldsLabel: 'الميادين', /* <!-- AR: gözden geçirilecek --> */
       fieldsTitle: 'ثلاثة ميادين، <em>ومنهجٌ</em> واحد.', /* <!-- AR: gözden geçirilecek --> */
       fieldsIntro:

@@ -3,6 +3,7 @@ import { getCollection } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import ProjectCard from '../../components/ProjectCard.astro';
 import NoteEntry from '../../components/NoteEntry.astro';
+import ProjectCover from '../../components/ProjectCover.astro';
 import DirectionalArrow from '../../components/DirectionalArrow.astro';
 import { formatIndex, locales, resolveTone, t, type Locale } from '../../i18n/dictionary';
 
@@ -15,6 +16,9 @@ const ui = t(locale);
 const isAr = locale === 'ar';
 
 const allProjects = (await getCollection('projects')).sort((a, b) => a.data.order - b.data.order);
+
+// Featured in the hero: the first live work, otherwise the first entry in the catalogue.
+const featured = allProjects.find((p) => p.data.status === 'live') ?? allProjects[0];
 
 const allNotes = (await getCollection('notes')).sort((a, b) =>
   b.data.date.localeCompare(a.data.date)
@@ -51,6 +55,37 @@ const recentNotes = allNotes.slice(0, 3);
             </a>
           </div>
         </div>
+
+        {
+          featured && (
+            <a href={`/${locale}/projects/${featured.data.slug}`} class="featured">
+              <div class="featured__cover">
+                <ProjectCover
+                  locale={locale}
+                  order={featured.data.order}
+                  slug={featured.data.slug}
+                  titleAr={featured.data.title.ar}
+                  titleLatin={featured.data.title[locale]}
+                  category={featured.data.category}
+                  tone={resolveTone(featured.data.order, featured.data.tone)}
+                  size="sm"
+                  transition={false}
+                />
+              </div>
+              <div class="featured__body">
+                <span class="label">{ui.home.featuredLabel}</span>
+                <span class="featured__title">{featured.data.title[locale]}</span>
+                <span class:list={['status', `status--${featured.data.status}`]}>
+                  {ui.catalog.statuses[featured.data.status]}
+                </span>
+                <span class="featured__cta">
+                  {ui.home.featuredCta}
+                  <DirectionalArrow variant="forward" />
+                </span>
+              </div>
+            </a>
+          )
+        }
       </div>
     </div>
   </section>
@@ -265,7 +300,79 @@ const recentNotes = allNotes.slice(0, 3);
   @media (min-width: 60rem) {
     .hero__lead {
       grid-column: 2;
+      grid-row: 1;
     }
+
+    .featured {
+      grid-column: 1;
+      grid-row: 1;
+    }
+  }
+
+  .featured {
+    display: flex;
+    gap: 1.25rem;
+    align-items: stretch;
+    max-inline-size: 26rem;
+    padding: 1rem;
+    border: 1px solid var(--line);
+    background: var(--paper);
+    text-decoration: none;
+    color: var(--ink);
+    transition: border-color 0.3s ease, background-color 0.3s ease;
+  }
+
+  .featured:hover {
+    border-color: var(--navy);
+    background: var(--paper-2);
+  }
+
+  .featured__cover {
+    flex: 0 0 6.5rem;
+  }
+
+  .featured__body {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.45rem;
+    min-inline-size: 0;
+  }
+
+  .featured__title {
+    font-family: var(--font-display);
+    font-size: 1.6rem;
+    line-height: 1.1;
+  }
+
+  :global(html[lang='ar']) .featured__title {
+    line-height: 1.4;
+  }
+
+  .featured__cta {
+    margin-block-start: auto;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--accent);
+  }
+
+  :global(html[lang='ar']) .featured__cta {
+    font-size: 1.1rem;
+  }
+
+  .featured__cta :global(.icon-dir) {
+    transition: translate 0.35s var(--ease-out);
+  }
+
+  .featured:hover .featured__cta :global(.icon-dir) {
+    translate: 0.25rem 0;
+  }
+
+  :global([dir='rtl']) .featured:hover .featured__cta :global(.icon-dir) {
+    translate: -0.25rem 0;
   }
 
   .hero__lead p {
@@ -360,7 +467,7 @@ const recentNotes = allNotes.slice(0, 3);
     font-family: var(--font-display-ar);
     font-size: clamp(2.1rem, 1.6rem + 1.6vw, 3rem);
     line-height: 1.5;
-    color: var(--vermilion);
+    color: var(--accent);
     margin-block: 0.5rem 0.25rem;
   }
 
@@ -411,7 +518,7 @@ const recentNotes = allNotes.slice(0, 3);
 
   /* ---------- Method ---------- */
   .method {
-    background: var(--malachite);
+    background: var(--navy);
     color: var(--paper);
     padding-block: var(--section-space);
   }

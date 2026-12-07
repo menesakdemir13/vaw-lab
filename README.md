@@ -147,16 +147,16 @@ Projelerde olduğu gibi, notun uzun Markdown gövdesini Türkçeleştirmek ve Ar
 - Araç: usturlap kadranı
 - Eğitim: iç içe sivri kemerler
 
-1. **Renk paleti ve yazı tipi aileleri:** `src/styles/global.css` dosyasının en üstündeki `:root` bloğunda tanımlıdır:
+1. **Renk paleti:** `src/styles/global.css` dosyasının en üstündeki `:root` bloğunda tanımlıdır. Sitenin ana renkleri logodaki laciverte dayanır:
    ```css
    --paper: #f3eee4;      /* Kâğıt zemini */
-   --ink: #161512;        /* Ana mürekkep */
-   --malachite: #0f3b33;  /* Derin yeşil */
-   --vermilion: #c9431f;  /* Zencefre (ana vurgu) */
-   --lapis: #22315c;      /* Lacivert */
-   --saffron: #d39a2c;    /* Safran */
-   --sand: #dccaa6;       /* Kum */
+   --ink: #141a2a;        /* Metin (lacivert tonlu siyah) */
+   --navy: #101e3a;       /* Logo rengi; düğmeler, koyu bantlar */
+   --navy-deep: #0a1428;  /* Alt bilgi (footer) zemini */
+   --accent: #2a4d96;     /* Bağlantılar, vurgulu başlık kelimeleri, hover */
+   --spark: #c9431f;      /* Küçük sıcak dokunuşlar (aktif menü noktası, liste imleri) */
    ```
+   Proje kapaklarının renkleri (`--malachite`, `--vermilion`, `--lapis`, `--saffron`, `--sand`) ayrıca tanımlıdır ve yalnızca kapaklarda kullanılır.
 
 2. **Yazı tipleri (`@fontsource`, sitenin içine gömülü):** `src/layouts/BaseLayout.astro` dosyasının en üstünde içe aktarılır.
    - Latin başlıklar: **Newsreader** · Latin metin ve arayüz: **Schibsted Grotesk**

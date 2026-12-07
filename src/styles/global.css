@@ -9,23 +9,30 @@
   --paper: #f3eee4;
   --paper-2: #ebe4d6;
   --paper-3: #e2d9c7;
-  --ink: #161512;
-  --ink-2: #4b4840;
-  --ink-3: #7a756a;
-  --line: rgba(22, 21, 18, 0.14);
-  --line-strong: rgba(22, 21, 18, 0.32);
+  --ink: #141a2a;
+  --ink-2: #4a4d55;
+  --ink-3: #77766f;
+  --line: rgba(20, 26, 42, 0.14);
+  --line-strong: rgba(20, 26, 42, 0.32);
 
-  /* Signature colours */
+  /* Brand — derived from the logo ink */
+  --navy: #101e3a;
+  --navy-deep: #0a1428;
+  --accent: #2a4d96;
+  --accent-light: #a9bce8;
+
+  /* Small warm touches */
+  --spark: #c9431f;
+
+  /* Cover tones */
   --malachite: #0f3b33;
   --malachite-2: #165045;
   --vermilion: #c9431f;
-  --vermilion-bright: #e0582f;
   --lapis: #22315c;
   --saffron: #d39a2c;
   --sand: #dccaa6;
 
-  --accent: var(--vermilion);
-  --logo-ink: #101e3a;
+  --logo-ink: var(--navy);
 
   /* Type families */
   --font-display-latin: 'Newsreader Variable', 'Newsreader', Georgia, 'Times New Roman', serif;
@@ -107,7 +114,7 @@ body.is-locked {
 }
 
 ::selection {
-  background: var(--vermilion);
+  background: var(--accent);
   color: var(--paper);
 }
 
@@ -118,7 +125,7 @@ svg {
 }
 
 :focus-visible {
-  outline: 2px solid var(--vermilion);
+  outline: 2px solid var(--accent);
   outline-offset: 3px;
   border-radius: 2px;
 }
@@ -222,7 +229,7 @@ html[lang='ar'] .label {
 }
 
 .label--accent {
-  color: var(--vermilion);
+  color: var(--accent);
 }
 
 .label--rule::before {
@@ -291,7 +298,7 @@ main {
 
 .section-title em {
   font-style: italic;
-  color: var(--vermilion);
+  color: var(--accent);
 }
 
 html[lang='ar'] .section-title {
@@ -333,7 +340,7 @@ html[lang='ar'] .section-title em {
 
 .page-title em {
   font-style: italic;
-  color: var(--vermilion);
+  color: var(--accent);
 }
 
 html[lang='ar'] .page-title {
@@ -363,7 +370,7 @@ html[lang='ar'] .page-title {
 }
 
 .btn {
-  --btn-bg: var(--ink);
+  --btn-bg: var(--navy);
   --btn-fg: var(--paper);
   position: relative;
   display: inline-flex;
@@ -394,13 +401,13 @@ html[lang='ar'] .btn {
   position: absolute;
   inset: 0;
   z-index: -1;
-  background: var(--vermilion);
+  background: var(--accent);
   transform: translateY(101%);
   transition: transform 0.45s var(--ease-out);
 }
 
 .btn:hover {
-  border-color: var(--vermilion);
+  border-color: var(--accent);
   color: var(--paper);
 }
 
@@ -451,7 +458,7 @@ html[lang='ar'] .text-link {
 }
 
 .text-link:hover {
-  color: var(--vermilion);
+  color: var(--accent);
   background-size: 0% 1px;
   background-position: 100% 100%;
 }
@@ -571,7 +578,7 @@ html[lang='ar'] .prose h2 {
 }
 
 .prose li::marker {
-  color: var(--vermilion);
+  color: var(--spark);
 }
 
 .prose strong {
@@ -579,17 +586,17 @@ html[lang='ar'] .prose h2 {
 }
 
 .prose a {
-  text-decoration-color: var(--vermilion);
+  text-decoration-color: var(--accent);
 }
 
 .prose a:hover {
-  color: var(--vermilion);
+  color: var(--accent);
 }
 
 .prose blockquote {
   margin: 2rem 0;
   padding-inline-start: 1.5rem;
-  border-inline-start: 3px solid var(--vermilion);
+  border-inline-start: 3px solid var(--accent);
   font-family: var(--font-display);
   font-size: 1.35em;
   line-height: 1.4;

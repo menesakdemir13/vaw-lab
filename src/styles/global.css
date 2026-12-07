@@ -5,32 +5,34 @@
    ========================================================================== */
 
 :root {
-  /* Paper & ink */
-  --paper: #f3eee4;
-  --paper-2: #ebe4d6;
-  --paper-3: #e2d9c7;
-  --ink: #141a2a;
-  --ink-2: #4a4d55;
-  --ink-3: #77766f;
-  --line: rgba(20, 26, 42, 0.14);
-  --line-strong: rgba(20, 26, 42, 0.32);
+  /* Paper & ink — a clean, cool white instead of the old cream */
+  --paper: #f8f9fc;
+  --paper-rgb: 248, 249, 252;
+  --paper-2: #eef1f8;
+  --paper-3: #e1e7f4;
+  --ink: #0f1830;
+  --ink-2: #444c63;
+  --ink-3: #737a90;
+  --line: rgba(15, 24, 48, 0.12);
+  --line-strong: rgba(15, 24, 48, 0.3);
 
   /* Brand — derived from the logo ink */
   --navy: #101e3a;
-  --navy-deep: #0a1428;
-  --accent: #2a4d96;
-  --accent-light: #a9bce8;
+  --navy-deep: #0b1530;
+  --accent: #2c56d8;
+  --accent-light: #9db5ff;
+  --accent-wash: #e6ecff;
 
   /* Small warm touches */
-  --spark: #c9431f;
+  --spark: #ef5a35;
 
-  /* Cover tones */
-  --malachite: #0f3b33;
-  --malachite-2: #165045;
-  --vermilion: #c9431f;
-  --lapis: #22315c;
-  --saffron: #d39a2c;
-  --sand: #dccaa6;
+  /* Cover tones — vivid, but each deep enough to carry text */
+  --malachite: #0b7a62;
+  --malachite-2: #0e8c70;
+  --vermilion: #e5532f;
+  --lapis: #2c4fcf;
+  --saffron: #f2b43a;
+  --sand: #e9dfca;
 
   --logo-ink: var(--navy);
 

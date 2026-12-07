@@ -1,6 +1,13 @@
 ---
 import Emblem from './Emblem.astro';
-import { contactEmail, locales, switchLocalePath, t, type Locale } from '../i18n/dictionary';
+import {
+  contactEmail,
+  locales,
+  slogan,
+  switchLocalePath,
+  t,
+  type Locale,
+} from '../i18n/dictionary';
 
 interface Props {
   locale: Locale;
@@ -22,7 +29,9 @@ const navItems = [
 
 <footer class="footer">
   <div class="container footer__inner">
-    <p class="footer__statement">{ui.footer.statement}</p>
+    <p class="footer__statement">
+      <span lang="en" dir="ltr">{slogan.lead} <em>{slogan.emphasis}.</em></span>
+    </p>
 
     <div class="footer__grid">
       <div class="footer__brand">
@@ -91,7 +100,7 @@ const navItems = [
   }
 
   .footer__statement {
-    font-family: var(--font-display);
+    font-family: var(--font-display-latin);
     font-size: clamp(2.2rem, 1.4rem + 3.8vw, 5rem);
     line-height: 1.02;
     letter-spacing: -0.02em;
@@ -99,9 +108,9 @@ const navItems = [
     margin: 0 0 clamp(3rem, 7vw, 5.5rem);
   }
 
-  :global(html[lang='ar']) .footer__statement {
-    line-height: 1.35;
-    letter-spacing: 0;
+  .footer__statement em {
+    font-style: italic;
+    color: var(--accent-light);
   }
 
   .footer__grid {

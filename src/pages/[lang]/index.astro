@@ -5,7 +5,14 @@ import ProjectCard from '../../components/ProjectCard.astro';
 import NoteEntry from '../../components/NoteEntry.astro';
 import ProjectCover from '../../components/ProjectCover.astro';
 import DirectionalArrow from '../../components/DirectionalArrow.astro';
-import { formatIndex, locales, resolveTone, t, type Locale } from '../../i18n/dictionary';
+import {
+  formatIndex,
+  locales,
+  resolveTone,
+  sloganText,
+  t,
+  type Locale,
+} from '../../i18n/dictionary';
 
 export function getStaticPaths() {
   return locales.map((lang) => ({ params: { lang } }));
@@ -30,7 +37,9 @@ const recentNotes = allNotes.slice(0, 3);
   <!-- ============ Hero ============ -->
   <section class="hero" aria-labelledby="hero-title">
     <div class="container hero__inner">
-      <span class="label label--rule label--accent hero__kicker">{ui.home.kicker}</span>
+      <p class="label label--rule label--accent hero__kicker slogan-label">
+        <span lang="en" dir="ltr">{sloganText}</span>
+      </p>
 
       <h1 id="hero-title" class="hero__title">
         <span class="visually-hidden">{ui.home.heroSentence}</span>
@@ -234,6 +243,7 @@ const recentNotes = allNotes.slice(0, 3);
 
 
   .hero__kicker {
+    margin: 0;
     max-inline-size: 60ch;
   }
 

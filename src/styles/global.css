@@ -228,6 +228,14 @@ html[lang='ar'] .label {
   text-transform: none;
 }
 
+/* The English slogan keeps Latin label styling on Arabic pages too */
+html[lang='ar'] .label.slogan-label {
+  font-family: var(--font-text-latin);
+  font-size: 0.75rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
 .label--accent {
   color: var(--accent);
 }

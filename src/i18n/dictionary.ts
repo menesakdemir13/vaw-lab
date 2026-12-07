@@ -77,6 +77,10 @@ export function formatFullDate(isoDate: string, locale: Locale): string {
   }).format(date);
 }
 
+/** Brand slogan. Kept in English on every language version, like the logo. */
+export const slogan = { lead: 'AI for an', emphasis: 'Educated Tomorrow' };
+export const sloganText = `${slogan.lead} ${slogan.emphasis}`;
+
 /** Contact address used on the contact page and in the footer. */
 export const contactEmail = 'hello@example.com';
 
@@ -86,7 +90,7 @@ export const dictionary = {
     siteTagline:
       'Digital databases, calculation instruments, and educational works in Islamic economics and commercial jurisprudence.',
     meta: {
-      homeTitle: 'Vaw Lab — Classical sources and digital instruments',
+      homeTitle: 'Vaw Lab — AI for an Educated Tomorrow',
       homeDescription:
         'Vaw Lab develops digital databases, calculation tools, and educational works in Islamic economics, fiqh al-muamalat, and Arabic studies.',
       projectsTitle: 'Catalogue of Works — Vaw Lab',
@@ -127,7 +131,6 @@ export const dictionary = {
       arFull: 'العربية', /* <!-- AR: gözden geçirilecek --> */
     },
     home: {
-      kicker: 'Digital works in Islamic economics & commercial jurisprudence',
       heroLine1: 'Classical sources',
       heroLine2: 'and digital instruments.',
       heroSentence: 'Classical sources and digital instruments.',
@@ -259,7 +262,6 @@ export const dictionary = {
       browseCatalog: 'Browse the catalogue',
     },
     footer: {
-      statement: 'Classical sources and digital instruments.',
       navLabel: 'Index',
       languagesLabel: 'Languages',
       correspondenceLabel: 'Correspondence',
@@ -272,7 +274,7 @@ export const dictionary = {
     siteTagline:
       'İslam iktisadı, muamelât fıkhı ve eğitim alanlarında dijital veri tabanları, hesaplama araçları ve öğretim uygulamaları.',
     meta: {
-      homeTitle: 'Vaw Lab — Klasik kaynaklar ve dijital araçlar',
+      homeTitle: 'Vaw Lab — AI for an Educated Tomorrow',
       homeDescription:
         'Vaw Lab; İslam iktisadı, muamelât fıkhı ve eğitim alanlarında veri tabanları, hesaplama araçları ve dijital uygulamalar üreten çatı kuruluştur.',
       projectsTitle: 'Katalog — Vaw Lab',
@@ -313,7 +315,6 @@ export const dictionary = {
       arFull: 'العربية', /* <!-- AR: gözden geçirilecek --> */
     },
     home: {
-      kicker: 'İslam iktisadı ve muamelât fıkhında dijital çalışmalar',
       heroLine1: 'Klasik kaynaklar',
       heroLine2: 've dijital araçlar.',
       heroSentence: 'Klasik kaynaklar ve dijital araçlar.',
@@ -445,7 +446,6 @@ export const dictionary = {
       browseCatalog: 'Kataloğa göz at',
     },
     footer: {
-      statement: 'Klasik kaynaklar ve dijital araçlar.',
       navLabel: 'Dizin',
       languagesLabel: 'Diller',
       correspondenceLabel: 'İletişim',
@@ -458,7 +458,7 @@ export const dictionary = {
     siteTagline:
       'قَوَاعِدُ بَيَانَاتٍ رَقْمِيَّةٌ، وَأَدَوَاتٌ حِسَابِيَّةٌ، وَتَطْبِيقَاتٌ تَعْلِيمِيَّةٌ فِي الاِقْتِصَادِ الإِسْلَامِيِّ وَفِقْهِ المُعَامَلَاتِ.', /* <!-- AR: gözden geçirilecek --> */
     meta: {
-      homeTitle: 'واو لاب (Vaw Lab) — المصادر الأصيلة والأدوات الرقمية', /* <!-- AR: gözden geçirilecek --> */
+      homeTitle: 'Vaw Lab — AI for an Educated Tomorrow',
       homeDescription:
         'مؤسسة مظلية تطوّر قواعد بيانات رقمية وأدوات حسابية وتطبيقات تعليمية في الاقتصاد الإسلامي وفقه المعاملات وتعليم العربية.', /* <!-- AR: gözden geçirilecek --> */
       projectsTitle: 'فهرس المشاريع — واو لاب', /* <!-- AR: gözden geçirilecek --> */
@@ -499,7 +499,6 @@ export const dictionary = {
       arFull: 'العربية', /* <!-- AR: gözden geçirilecek --> */
     },
     home: {
-      kicker: 'أعمال رقمية في الاقتصاد الإسلامي وفقه المعاملات', /* <!-- AR: gözden geçirilecek --> */
       heroLine1: 'المصادر الأصيلة', /* <!-- AR: gözden geçirilecek --> */
       heroLine2: 'والأدوات الرقمية.', /* <!-- AR: gözden geçirilecek --> */
       heroSentence: 'المصادر الأصيلة والأدوات الرقمية.', /* <!-- AR: gözden geçirilecek --> */
@@ -636,7 +635,6 @@ export const dictionary = {
       browseCatalog: 'تصفح الفهرس', /* <!-- AR: gözden geçirilecek --> */
     },
     footer: {
-      statement: 'المصادر الأصيلة والأدوات الرقمية.', /* <!-- AR: gözden geçirilecek --> */
       navLabel: 'الفهرس', /* <!-- AR: gözden geçirilecek --> */
       languagesLabel: 'اللغات', /* <!-- AR: gözden geçirilecek --> */
       correspondenceLabel: 'المراسلة', /* <!-- AR: gözden geçirilecek --> */
